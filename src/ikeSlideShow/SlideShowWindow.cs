@@ -1,0 +1,476 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
+
+namespace IkeSlideShow;
+
+/// <summary>全画面スライドショー。独自の一時停止可能な時計で Ken Burns とクロスフェードを描画する</summary>
+public sealed class SlideShowWindow : Window
+{
+    private const double NavFade = 0.4;
+    private const int PreloadAhead = 3;
+    private const double VideoOpenTimeout = 10;
+
+    private readonly AppSettings _settings;
+    private readonly List<MediaItem> _items;
+    private readonly List<int> _order = new();
+    private readonly Random _rnd = new();
+    private readonly Stopwatch _clock = new();
+    private readonly Grid _stage = new() { ClipToBounds = true, Background = Brushes.Black };
+    private readonly SlideLayer _layerA = new(), _layerB = new();
+    private readonly TextBlock _pauseOsd, _infoOsd;
+
+    private ImageCache? _cache;
+    private double _screenW, _screenH, _normalFade, _k;
+    private Slide? _current, _outgoing;
+    private int _currentPos = -1;
+    private int? _pendingPos;
+    private int _pendingDir = 1;
+    private double _pendingFade;
+    private bool _pendingShowInfo;
+    private int _failStreak;
+    private bool _paused, _finishing, _closing;
+    private double _finishStart;
+
+    [DllImport("kernel32.dll")]
+    private static extern uint SetThreadExecutionState(uint esFlags);
+    private const uint EsContinuous = 0x80000000, EsSystemRequired = 0x1, EsDisplayRequired = 0x2;
+
+    private double Now => _clock.Elapsed.TotalSeconds;
+
+    public SlideShowWindow(AppSettings settings, List<MediaItem> items)
+    {
+        _settings = settings;
+        _items = items;
+
+        Title = "ikeSlideShow";
+        WindowStyle = WindowStyle.None;
+        ResizeMode = ResizeMode.NoResize;
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        WindowState = WindowState.Maximized;
+        Topmost = true;
+        Background = Brushes.Black;
+        Cursor = Cursors.None;
+
+        _stage.Children.Add(_layerA.Root);
+        _stage.Children.Add(_layerB.Root);
+
+        _pauseOsd = MakeOsd(HorizontalAlignment.Left, VerticalAlignment.Top);
+        _pauseOsd.Text = "一時停止中 (スペースで再開)";
+        _pauseOsd.Visibility = Visibility.Collapsed;
+        _infoOsd = MakeOsd(HorizontalAlignment.Right, VerticalAlignment.Bottom);
+        _infoOsd.Opacity = 0;
+        _stage.Children.Add(_pauseOsd);
+        _stage.Children.Add(_infoOsd);
+        Panel.SetZIndex(_pauseOsd, 10);
+        Panel.SetZIndex(_infoOsd, 10);
+        Content = _stage;
+
+        foreach (var layer in new[] { _layerA, _layerB })
+        {
+            var l = layer;
+            l.Video.MediaOpened += (_, _) => OnVideoOpened(l);
+            l.Video.MediaEnded += (_, _) => OnVideoEnded(l);
+            l.Video.MediaFailed += (_, e) => OnVideoFailed(l, e.ErrorException);
+        }
+
+        Loaded += OnLoaded;
+        KeyDown += OnKeyDown;
+        Closed += OnClosed;
+    }
+
+    private static TextBlock MakeOsd(HorizontalAlignment h, VerticalAlignment v) => new()
+    {
+        HorizontalAlignment = h,
+        VerticalAlignment = v,
+        Margin = new Thickness(32),
+        Foreground = Brushes.White,
+        FontSize = 22,
+        FontFamily = new FontFamily("Yu Gothic UI"),
+        Effect = new DropShadowEffect { BlurRadius = 8, ShadowDepth = 0, Opacity = 0.9 },
+    };
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        _screenW = ActualWidth > 0 ? ActualWidth : SystemParameters.PrimaryScreenWidth;
+        _screenH = ActualHeight > 0 ? ActualHeight : SystemParameters.PrimaryScreenHeight;
+        var dpi = VisualTreeHelper.GetDpi(this);
+
+        _k = Math.Clamp(_settings.MotionStrength, 0, 10) * 0.025;
+        _normalFade = Math.Min(1.5, _settings.DisplaySeconds * 0.4);
+        _cache = new ImageCache((int)Math.Round(_screenW * dpi.DpiScaleX), (int)Math.Round(_screenH * dpi.DpiScaleY), 1 + _k);
+
+        AppendPermutation();
+        SchedulePreload(0);
+        SetThreadExecutionState(EsContinuous | EsSystemRequired | EsDisplayRequired);
+
+        _clock.Start();
+        RequestGoTo(0, +1, _normalFade, false);
+        CompositionTarget.Rendering += OnRendering;
+        Activate();
+        Focus();
+    }
+
+    private void OnClosed(object? sender, EventArgs e)
+    {
+        CompositionTarget.Rendering -= OnRendering;
+        _clock.Stop();
+        _layerA.Clear();
+        _layerB.Clear();
+        _cache?.Clear();
+        SetThreadExecutionState(EsContinuous);
+    }
+
+    // ---- 再生順 ----
+
+    private void AppendPermutation()
+    {
+        var perm = Enumerable.Range(0, _items.Count).ToList();
+        if (_settings.Shuffle)
+        {
+            for (int i = perm.Count - 1; i > 0; i--)
+            {
+                int j = _rnd.Next(i + 1);
+                (perm[i], perm[j]) = (perm[j], perm[i]);
+            }
+            // 周回の継ぎ目で同じ写真が連続しないようにする
+            if (_order.Count > 0 && perm.Count > 1 && perm[0] == _order[^1])
+                (perm[0], perm[^1]) = (perm[^1], perm[0]);
+        }
+        _order.AddRange(perm);
+    }
+
+    private bool EnsureOrder(int pos)
+    {
+        while (pos >= _order.Count)
+        {
+            if (!_settings.Repeat) return false;
+            AppendPermutation();
+        }
+        return pos >= 0;
+    }
+
+    private void SchedulePreload(int pos)
+    {
+        if (_cache == null) return;
+        var keep = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (int p = Math.Max(0, pos - 1); p <= pos + PreloadAhead; p++)
+        {
+            if (!EnsureOrder(p)) break;
+            var item = _items[_order[p]];
+            if (item.IsVideo) continue;
+            keep.Add(item.Path);
+            _cache.Get(item.Path);
+        }
+        _cache.Retain(keep);
+    }
+
+    // ---- 遷移 ----
+
+    private void RequestGoTo(int pos, int dir, double fade, bool showInfo)
+    {
+        if (_finishing) return;
+        if (!EnsureOrder(pos))
+        {
+            BeginFinish();
+            return;
+        }
+        _pendingPos = pos;
+        _pendingDir = dir;
+        _pendingFade = fade;
+        _pendingShowInfo = showInfo;
+    }
+
+    private void AdvanceAuto() => RequestGoTo(_currentPos + 1, +1, _normalFade, false);
+
+    private void Navigate(int dir)
+    {
+        if (_finishing) return;
+        int target = (_pendingPos ?? _currentPos) + dir;
+        if (target < 0)
+        {
+            if (!_settings.Repeat) return;
+            target = _items.Count - 1;
+        }
+        _failStreak = 0;
+        RequestGoTo(target, dir, NavFade, true);
+    }
+
+    private void TryBeginPending(int pos, double now)
+    {
+        var item = _items[_order[pos]];
+        LoadedImage? img = null;
+        if (!item.IsVideo)
+        {
+            var task = _cache!.Get(item.Path);
+            if (!task.IsCompleted) return;   // 読み込み待ち(今の写真は動き続ける)
+            img = task.Result;
+            if (img == null)
+            {
+                SkipFailed(pos, _pendingDir);
+                return;
+            }
+        }
+        _pendingPos = null;
+        BeginSlide(pos, item, img, now);
+    }
+
+    private void SkipFailed(int pos, int dir)
+    {
+        _pendingPos = null;
+        if (++_failStreak >= _items.Count)
+        {
+            BeginFinish();
+            return;
+        }
+        int next = pos + dir;
+        if (next < 0) next = _settings.Repeat ? _items.Count - 1 : 0;
+        RequestGoTo(next, dir, _pendingFade > 0 ? _pendingFade : _normalFade, _pendingShowInfo);
+    }
+
+    private void BeginSlide(int pos, MediaItem item, LoadedImage? img, double now)
+    {
+        if (_current != null && !_current.Started)
+        {
+            // 準備中の動画は捨てて、表示中の outgoing をそのまま残す
+            _current.Layer.Clear();
+            _current = null;
+        }
+        else if (_current != null)
+        {
+            if (_outgoing != null) _outgoing.Layer.Clear();
+            _outgoing = _current;
+            _outgoing.Layer.Root.Opacity = 1;
+        }
+
+        var layer = _outgoing?.Layer == _layerA ? _layerB : _layerA;
+        Panel.SetZIndex(layer.Root, 1);
+        if (_outgoing != null) Panel.SetZIndex(_outgoing.Layer.Root, 0);
+
+        var s = new Slide { Pos = pos, Item = item, Layer = layer, Fade = _pendingFade, Requested = now };
+        layer.Clear();
+        if (img != null)
+        {
+            SetupPhoto(s, img);
+            s.Start = _paused ? now - s.Fade : now;
+            _failStreak = 0;
+            UpdateMotion(s, now - s.Start);
+        }
+        else
+        {
+            layer.ShowVideo(item.Path);
+        }
+
+        _current = s;
+        _currentPos = pos;
+        SchedulePreload(pos);
+        if (_pendingShowInfo) ShowInfo(pos, item);
+    }
+
+    private void BeginFinish()
+    {
+        if (_finishing) return;
+        _finishing = true;
+        _pendingPos = null;
+        _finishStart = Now;
+        if (_outgoing != null)
+        {
+            _outgoing.Layer.Clear();
+            _outgoing = null;
+        }
+        if (_paused || _current == null || !_current.Started) SafeClose();
+    }
+
+    private void SafeClose()
+    {
+        if (_closing) return;
+        _closing = true;
+        Dispatcher.BeginInvoke(Close);
+    }
+
+    // ---- Ken Burns ----
+
+    private void SetupPhoto(Slide s, LoadedImage img)
+    {
+        double w = _screenW, h = _screenH;
+        s.Fill = img.Fill;
+        double baseScale = s.Fill
+            ? Math.Max(w / img.Width, h / img.Height)
+            : Math.Min(w / img.Width, h / img.Height);
+        s.BaseW = img.Width * baseScale;
+        s.BaseH = img.Height * baseScale;
+
+        // 全画面表示はズーム1以上(黒帯を出さない)、全体表示はズーム1以下(切り抜かない)
+        double lo = s.Fill ? 1.0 : 1.0 - _k * 0.4;
+        double hi = s.Fill ? 1.0 + _k : 1.0;
+        bool zoomIn = _rnd.Next(2) == 0;
+        s.S0 = zoomIn ? lo : hi;
+        s.S1 = zoomIn ? hi : lo;
+
+        double angle = _rnd.NextDouble() * Math.PI * 2;
+        const double Amp = 0.85;
+        s.Fx0 = -Math.Cos(angle) * Amp;
+        s.Fy0 = -Math.Sin(angle) * Amp;
+        s.Fx1 = -s.Fx0;
+        s.Fy1 = -s.Fy0;
+
+        double bgLo = 1.08, bgHi = 1.08 + _k * 0.5;
+        bool bgIn = _rnd.Next(2) == 0;
+        s.Bg0 = bgIn ? bgLo : bgHi;
+        s.Bg1 = bgIn ? bgHi : bgLo;
+
+        s.HoldEnd = s.Fade + _settings.DisplaySeconds;
+        s.MotionTotal = s.HoldEnd + _normalFade;   // 次の写真へのフェード中も動き続ける
+        s.Layer.ShowPhoto(img, s.BaseW, s.BaseH, w, h);
+    }
+
+    private void UpdateMotion(Slide s, double t)
+    {
+        if (s.IsVideo) return;
+        double p = s.MotionTotal > 0 ? Math.Clamp(t / s.MotionTotal, 0, 1) : 0;
+        double scale = Lerp(s.S0, s.S1, p);
+        double w = s.BaseW * scale, h = s.BaseH * scale;
+        double ax, ay;
+        if (s.Fill)
+        {
+            // 画面からはみ出している分だけ移動できる
+            ax = Math.Max(0, (w - _screenW) / 2);
+            ay = Math.Max(0, (h - _screenH) / 2);
+        }
+        else
+        {
+            // 写真が画面外に出ない範囲で、少しだけ漂わせる
+            ax = Math.Min(Math.Max(0, (_screenW - w) / 2), _screenW * _k * 0.3);
+            ay = Math.Min(Math.Max(0, (_screenH - h) / 2), _screenH * _k * 0.3);
+        }
+        s.Layer.FgScale.ScaleX = s.Layer.FgScale.ScaleY = scale;
+        s.Layer.FgMove.X = Lerp(s.Fx0, s.Fx1, p) * ax;
+        s.Layer.FgMove.Y = Lerp(s.Fy0, s.Fy1, p) * ay;
+        s.Layer.BgScale.ScaleX = s.Layer.BgScale.ScaleY = Lerp(s.Bg0, s.Bg1, p);
+    }
+
+    private static double Lerp(double a, double b, double p) => a + (b - a) * p;
+
+    // ---- フレーム更新 ----
+
+    private void OnRendering(object? sender, EventArgs e)
+    {
+        if (_closing) return;
+        double now = Now;
+
+        if (_pendingPos is int pending) TryBeginPending(pending, now);
+
+        var cur = _current;
+        if (cur != null)
+        {
+            if (!cur.Started)
+            {
+                if (now - cur.Requested > VideoOpenTimeout)
+                    OnVideoFailed(cur.Layer, new TimeoutException("Video open timed out"));
+            }
+            else
+            {
+                double t = now - cur.Start;
+                UpdateMotion(cur, t);
+                if (!_finishing) cur.Layer.Root.Opacity = Math.Clamp(t / cur.Fade, 0, 1);
+                if (t >= cur.Fade && _outgoing != null)
+                {
+                    _outgoing.Layer.Clear();
+                    _outgoing = null;
+                }
+                if (!cur.IsVideo && _pendingPos == null && !_finishing && t >= cur.HoldEnd) AdvanceAuto();
+            }
+        }
+
+        if (_outgoing is { Started: true } og) UpdateMotion(og, now - og.Start);
+
+        if (_finishing)
+        {
+            double f = Math.Clamp(1 - (now - _finishStart) / Math.Max(1.0, _normalFade), 0, 1);
+            if (_current != null) _current.Layer.Root.Opacity = Math.Min(_current.Layer.Root.Opacity, f);
+            if (f <= 0) SafeClose();
+        }
+    }
+
+    // ---- 動画 ----
+
+    private Slide? FindSlide(SlideLayer layer) =>
+        _current?.Layer == layer ? _current : _outgoing?.Layer == layer ? _outgoing : null;
+
+    private void OnVideoOpened(SlideLayer layer)
+    {
+        var s = _current;
+        if (s == null || s.Layer != layer || !s.IsVideo || s.Started) return;
+        double now = Now;
+        s.Start = _paused ? now - s.Fade : now;
+        if (_paused) layer.Video.Pause();
+        _failStreak = 0;
+        layer.ConfigureVideoBackground(_screenW / _screenH);
+    }
+
+    private void OnVideoEnded(SlideLayer layer)
+    {
+        var s = FindSlide(layer);
+        if (s == null) return;
+        s.Ended = true;
+        if (s == _current && _pendingPos == null && !_finishing) AdvanceAuto();
+    }
+
+    private void OnVideoFailed(SlideLayer layer, Exception? ex)
+    {
+        var s = _current;
+        if (s == null || s.Layer != layer || !s.IsVideo) return;
+        AppLog.Write($"Failed to play video: {s.Item.Path} ({ex?.Message})");
+        if (!s.Started)
+        {
+            layer.Clear();
+            _current = null;
+        }
+        if (_pendingPos == null) SkipFailed(s.Pos, +1);
+    }
+
+    // ---- 操作 ----
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case Key.Space: TogglePause(); break;
+            case Key.Right: Navigate(+1); break;
+            case Key.Left: Navigate(-1); break;
+            case Key.Escape: SafeClose(); break;
+            default: return;
+        }
+        e.Handled = true;
+    }
+
+    private void TogglePause()
+    {
+        if (_finishing) return;
+        _paused = !_paused;
+        foreach (var s in new[] { _current, _outgoing })
+        {
+            if (s is not { IsVideo: true, Started: true } || s.Ended) continue;
+            if (_paused) s.Layer.Video.Pause();
+            else s.Layer.Video.Play();
+        }
+        if (_paused) _clock.Stop();
+        else _clock.Start();
+        _pauseOsd.Visibility = _paused ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void ShowInfo(int pos, MediaItem item)
+    {
+        _infoOsd.Text = $"{pos % _items.Count + 1} / {_items.Count}   {System.IO.Path.GetFileName(item.Path)}";
+        var anim = new DoubleAnimationUsingKeyFrames();
+        anim.KeyFrames.Add(new DiscreteDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.Zero)));
+        anim.KeyFrames.Add(new DiscreteDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(1.5))));
+        anim.KeyFrames.Add(new LinearDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(2.3))));
+        _infoOsd.BeginAnimation(OpacityProperty, anim);
+    }
+}
