@@ -12,6 +12,12 @@
 
 ## 作業記録 (v0.2.0 / 2026-12-30)
 
+### v0.2.6 出力先を ikePon と同じ dist\ に（プロンプト直接指示）
+- 「今の exe がどこにあるか分からない。ikePon に合わせて dist 内に」「build フォルダは ikePon にはない」「単一 exe はリリース版のみ。ikePon と同じ」
+- OutputPath / PublishDir を ..\..\dist\ に（Debug は dist\ikeSlideShow.exe、DLL も dist\ 直下に並ぶ。ikePon と同じ）。ビルドのたびに build\publish\ へ単一 exe を作っていた処理を削除。単一 exe は Release の publish（dotnet publish -c Release -o dist/ikeSlideShow{バージョン}）のときだけ
+- build\ フォルダ（bin・publish、git 管理外のビルド出力だけ）を削除。README のビルド方法を書き換え
+- 検証: dotnet build で dist\ikeSlideShow.exe（v0.2.6）ができ、起動すること。リリースの publish はまだしていない
+
 ### v0.2.5 サブフォルダを含む名前順（ikePon からの指示）
 - それまでは見つけた写真・動画をフルパスの名前順に並べていたため、同じ階層のファイルとサブフォルダが混ざっていた（例: 01.jpg → 2日目\a.jpg → 10.jpg）
 - MediaScanner.Scan を、各フォルダでまずそのフォルダの写真・動画を名前順に、そのあとサブフォルダを名前順に 1 つずつ（中身をまとめて）並べるように変更（案 A）。名前の比べ方はエクスプローラーと同じ（StrCmpLogicalW）。ジャンクション・シンボリックリンクのフォルダはたどらない。隠し・システムのファイルとフォルダは今までどおり飛ばす

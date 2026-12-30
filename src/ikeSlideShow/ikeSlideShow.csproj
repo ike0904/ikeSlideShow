@@ -8,11 +8,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>IkeSlideShow</RootNamespace>
     <AssemblyName>ikeSlideShow</AssemblyName>
-    <Version>0.2.5</Version>
+    <Version>0.2.6</Version>
     <Product>ikeSlideShow</Product>
-    <!-- ビルドの出力は build\ に置く。dist\ にはリリースフォルダ(ikeSlideShow{バージョン}\)と zip だけを置く -->
-    <OutputPath>../../build/bin/</OutputPath>
-    <PublishDir>..\..\build\publish\</PublishDir>
+    <!-- 出力は ikePon と同じく dist\ に置く(v0.2.6〜。Debug は dist\ikeSlideShow.exe、配布用は
+         dotnet publish -c Release -o dist/ikeSlideShow{バージョン} で dist\ikeSlideShow{バージョン}\。v0.2.5 までは build\) -->
+    <OutputPath>..\..\dist\</OutputPath>
+    <PublishDir>..\..\dist\</PublishDir>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
@@ -26,10 +27,5 @@
   <ItemGroup>
     <ProjectReference Include="..\IkeSlideShow.Core\IkeSlideShow.Core.csproj" />
   </ItemGroup>
-
-  <!-- dotnet build だけで build\publish\ の単一 exe も更新する(動作確認用) -->
-  <Target Name="PublishSingleExeAfterBuild" AfterTargets="Build" Condition="'$(_IsPublishing)' != 'true'">
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" Properties="NoBuild=true;_IsPublishing=true;Configuration=$(Configuration)" />
-  </Target>
 
 </Project>
