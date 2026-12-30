@@ -12,6 +12,12 @@
 
 ## 作業記録 (v0.2.0 / 2026-12-30)
 
+### v0.2.3 ikePon 連携のための部品の追加・周ごとのフォルダ読み直し（プロンプト直接指示）
+- SlideShowView に Position / Count / PositionChanged（今の周での番目・枚数）、JumpTo（今の周の番目へ。シャッフルならシャッフルした順番での番目）、Pause / Resume（始まる前に呼べば一時停止のまま始まる）を追加
+- 「再生中、フォルダに画像が追加されたらどうなるか」→ それまでは開始時に 1 回読むだけだった。Rescan を追加し、周の最後の 1 枚を出したときに次の周をフォルダの最新の中身で作り直すようにした（ikeSlideShow アプリ・ikePon の両方で有効）
+  - 再生順を項目の番号ではなく項目そのもので持つように変更（周ごとに数が変わっても前へ戻る・番目の表示が狂わない）
+  - 検証: 2 枚のフォルダに再生中 1 枚追加 → 2 周目から 3 枚（1/3〜3/3）。番目へのジャンプ・一時停止中は進まないことも確認。表示時間の回帰テストも変化なし
+
 ### v0.2.2 スライドショーの再生部分を共有部品 IkeSlideShow.Core に切り出し（プロンプト直接指示: ikePon との連携）
 - 「ikePon のスクリーンに出す連携（スタンバイ中・パッド・AI 判定も）」のため、再生部分を `src/IkeSlideShow.Core/`（クラスライブラリ、net10.0-windows10.0.19041.0）に切り出した
   - 移したもの: AutoRotator / FaceFinder / TextOrienter / OrientationModel / VideoRotation / ImageLoader / MediaScanner / SlideLayer、新規 SlideShowView（旧 SlideShowWindow の再生処理）、SlideShowOptions、AppLog（出し先を Sink で差し替え可能に）
