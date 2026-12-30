@@ -65,6 +65,31 @@ public partial class MainWindow : Window
         _ = UpdateCountAsync();
     }
 
+    /// <summary>ドロップされたフォルダ(ファイルならその親フォルダ)を返す</summary>
+    private static string? GetDroppedFolder(DragEventArgs e)
+    {
+        if (e.Data.GetData(DataFormats.FileDrop) is not string[] { Length: > 0 } paths) return null;
+        string path = paths[0];
+        if (Directory.Exists(path)) return path;
+        return File.Exists(path) ? System.IO.Path.GetDirectoryName(path) : null;
+    }
+
+    private void Window_DragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = GetDroppedFolder(e) != null ? DragDropEffects.Link : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void Window_Drop(object sender, DragEventArgs e)
+    {
+        var folder = GetDroppedFolder(e);
+        if (folder == null) return;
+        e.Handled = true;
+        FolderBox.Text = folder;
+        SaveSettings();
+        _ = UpdateCountAsync();
+    }
+
     private async Task<List<MediaItem>?> ScanAsync()
     {
         string folder = FolderBox.Text;

@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>IkeSlideShow</RootNamespace>
     <AssemblyName>ikeSlideShow</AssemblyName>
-    <Version>0.1.5</Version>
+    <Version>0.1.6</Version>
     <Product>ikeSlideShow</Product>
     <!-- ビルドの中間出力は build\ に置き、dist\ には単一ファイル化した exe だけを出す -->
     <OutputPath>../../build/bin/</OutputPath>
