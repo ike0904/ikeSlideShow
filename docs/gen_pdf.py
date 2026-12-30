@@ -43,14 +43,14 @@ CHROME_PATHS = [
 EN_MARKER = "<!-- EN_START -->"
 
 # ── リリース用フォルダ ──────────────────────────────────────────────────────────
-# None の場合は DOC_DIR.parent/"dist" を自動検索。
+# None の場合は DOC_DIR.parent/"release" を自動検索（リリース版は release/ で管理。dist/ はビルドの出力先）。
 # アプリごとに絶対パス or DOC_DIR 起点の相対パスを指定して上書きする。
 # 例: DIST_DIR = DOC_DIR.parent / "src" / "MyApp" / "bin" / "Release" / "publish"
-# csproj のバージョンからリリースフォルダ名を決める(v0.2.0 → dist/ikeSlideShow020)。
+# csproj のバージョンからリリースフォルダ名を決める(v0.2.0 → release/ikeSlideShow020)。
 # 公開版でなくフォルダが無いときはコピーしない(配布済みの PDF を書き換えない)
 _ver = re.search(r"<Version>(\d+)\.(\d+)\.(\d+)</Version>",
                  (DOC_DIR.parent / "src" / "ikeSlideShow" / "ikeSlideShow.csproj").read_text(encoding="utf-8"))
-DIST_DIR = DOC_DIR.parent / "dist" / ("ikeSlideShow" + "".join(_ver.groups()))
+DIST_DIR = DOC_DIR.parent / "release" / ("ikeSlideShow" + "".join(_ver.groups()))
 
 
 def substitute_en_images(content: str) -> str:
@@ -185,8 +185,8 @@ if __name__ == "__main__":
     step_html_to_pdf()
     cleanup()
 
-    # リリースフォルダにコピー（DIST_DIR 未設定なら ../dist/ を自動検索）
-    _dist = DIST_DIR if DIST_DIR is not None else (DOC_DIR.parent / "dist")
+    # リリースフォルダにコピー（DIST_DIR 未設定なら ../release/ を自動検索）
+    _dist = DIST_DIR if DIST_DIR is not None else (DOC_DIR.parent / "release")
     if _dist.exists():
         dest = _dist / PDF_FILE.name
         shutil.copy2(PDF_FILE, dest)

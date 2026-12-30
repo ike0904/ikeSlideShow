@@ -12,6 +12,11 @@
 
 ## 作業記録 (v0.2.0 / 2026-12-30)
 
+### リリース版の置き場所を release/ に（プロンプト直接指示。ikePon v3.1.0 の作業中に）
+- 「release フォルダを作ってリリースバージョンはそちらで管理することにしたい。過去のものも移動して。これは他のアプリでも共通。ikeSlideShow もそうしておいて」→ dist/ikeSlideShow020 と zip を release/ へ git mv。dist/ はビルドの出力先として .gitignore に（csproj の OutputPath / PublishDir は dist のまま、配布用の publish は -o release/ikeSlideShow{版}）
+- gen_pdf.py の PDF のコピー先を release/ikeSlideShow{版} に。README のダウンロードリンク（raw/main/release/ikeSlideShow020.zip）とビルドの説明を release/ に
+- ソースは変えていないのでバージョンは v0.2.7 のまま。共通の claude.md のフォルダ構成も release/ に直した
+
 ### v0.2.7 設定画面の見た目を ikePon の詳細設定にそろえる・再生するモニターを選べるように（プロンプト直接指示）
 - 「見た目を ikePon の詳細設定と同じにして」→ ikePon のパッド詳細設定と同じに: 背景 #212121・白文字・白いタイトルバー（DWM）、項目名 130 幅の行、#383838 の区切り線、入力欄・プルダウンは高さ 24 のダーク、補足は 10pt の #AAAAAA、開始ボタンは OK と同じ青
   - 表示秒数・動きの強さはスライダーをやめて ikePon と同じ数値欄に（上下ドラッグ・ホイール・秒数は Shift で 5 刻み、Enter で確定して開始ボタンへ）。表示秒数の範囲は ikePon と同じ 2〜60 秒に（以前は 2〜30）
