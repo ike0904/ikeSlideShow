@@ -15,6 +15,8 @@ public sealed class SlideShowWindow : Window
     private const double NavFade = 0.4;
     private const int PreloadAhead = 3;
     private const double VideoOpenTimeout = 10;
+    /// <summary>写真の端を画面の外に残しておく幅(DIP)。端が画面内に入って線が見えるのを防ぐ</summary>
+    private const double EdgeMargin = 2;
 
     private readonly AppSettings _settings;
     private readonly List<MediaItem> _items;
@@ -299,20 +301,13 @@ public sealed class SlideShowWindow : Window
     {
         double w = _screenW, h = _screenH;
         s.Fill = img.Fill;
+        // 画面に合わせる辺は EdgeMargin だけはみ出させ、写真の端が画面の端に来て線が見えるのを防ぐ
         double baseScale = s.Fill
-            ? Math.Max(w / img.Width, h / img.Height)
-            : Math.Min(w / img.Width, h / img.Height);
+            ? Math.Max((w + 2 * EdgeMargin) / img.Width, (h + 2 * EdgeMargin) / img.Height)
+            : Math.Min((w + 2 * EdgeMargin) / img.Width, (h + 2 * EdgeMargin) / img.Height);
         s.BaseW = img.Width * baseScale;
         s.BaseH = img.Height * baseScale;
 
-        // 全画面表示はズーム1以上(黒帯を出さない)、全体表示はズーム1以下(切り抜かない)
-        double lo = s.Fill ? 1.0 : 1.0 - _k * 0.4;
-        double hi = s.Fill ? 1.0 + _k : 1.0;
-        bool zoomIn = _rnd.Next(2) == 0;
-        s.S0 = zoomIn ? lo : hi;
-        s.S1 = zoomIn ? hi : lo;
-
-        double angle = _rnd.NextDouble() * Math.PI * 2;
         // 顔がある写真は顔の位置を中心に小さく行き来し、無い写真は端から端まで動かす
         s.HasFace = s.Fill && img.FaceArea.HasValue;
         if (s.HasFace)
@@ -321,6 +316,16 @@ public sealed class SlideShowWindow : Window
             s.FaceX = face.X + face.Width / 2;
             s.FaceY = face.Y + face.Height / 2;
         }
+
+        // ズームは常に1以上(縮めると写真の端が画面内に入って線が見える)。
+        // 全体表示の写真と顔がある写真は、アップになりすぎないよう控えめにする
+        double lo = 1.0;
+        double hi = 1.0 + _k * (s.Fill && !s.HasFace ? 1.0 : 0.4);
+        bool zoomIn = _rnd.Next(2) == 0;
+        s.S0 = zoomIn ? lo : hi;
+        s.S1 = zoomIn ? hi : lo;
+
+        double angle = _rnd.NextDouble() * Math.PI * 2;
         double Amp = s.HasFace ? 0.4 : 0.85;
         s.Fx0 = -Math.Cos(angle) * Amp;
         s.Fy0 = -Math.Sin(angle) * Amp;
@@ -343,19 +348,7 @@ public sealed class SlideShowWindow : Window
         double p = s.MotionTotal > 0 ? Math.Clamp(t / s.MotionTotal, 0, 1) : 0;
         double scale = Lerp(s.S0, s.S1, p);
         double w = s.BaseW * scale, h = s.BaseH * scale;
-        double ax, ay;
-        if (s.Fill)
-        {
-            // 画面からはみ出している分だけ移動できる
-            ax = Math.Max(0, (w - _screenW) / 2);
-            ay = Math.Max(0, (h - _screenH) / 2);
-        }
-        else
-        {
-            // 写真が画面外に出ない範囲で、少しだけ漂わせる
-            ax = Math.Min(Math.Max(0, (_screenW - w) / 2), _screenW * _k * 0.3);
-            ay = Math.Min(Math.Max(0, (_screenH - h) / 2), _screenH * _k * 0.3);
-        }
+        double ax = MoveRange(w, _screenW), ay = MoveRange(h, _screenH);
         s.Layer.FgScale.ScaleX = s.Layer.FgScale.ScaleY = scale;
         if (s.HasFace)
         {
@@ -368,6 +361,15 @@ public sealed class SlideShowWindow : Window
             s.Layer.FgMove.Y = Lerp(s.Fy0, s.Fy1, p) * ay;
         }
         s.Layer.BgScale.ScaleX = s.Layer.BgScale.ScaleY = Lerp(s.Bg0, s.Bg1, p);
+    }
+
+    /// <summary>1辺あたりの移動できる幅(中央からの片側)</summary>
+    private double MoveRange(double size, double screen)
+    {
+        // 画面からはみ出している辺は、はみ出している分(端の余白を残す)だけ動かせる
+        if (size >= screen) return Math.Max(0, (size - screen) / 2 - EdgeMargin);
+        // 画面より小さい辺(全体表示の写真の左右など)は、画面外に出ない範囲で少しだけ漂わせる
+        return Math.Min((screen - size) / 2, screen * _k * 0.3);
     }
 
     /// <summary>
@@ -456,7 +458,14 @@ public sealed class SlideShowWindow : Window
         var s = FindSlide(layer);
         if (s == null) return;
         s.Ended = true;
-        if (s == _current && _pendingPos == null && !_finishing) AdvanceAuto();
+        if (s != _current || _pendingPos != null || _finishing) return;
+        // 「表示秒数だけ再生」で表示秒数より短い動画は、最後のコマのまま表示秒数まで止めておく(次へは OnRendering で進む)
+        if (!_settings.VideoFullLength && s.Started && Now - s.Start < _settings.DisplaySeconds)
+        {
+            layer.Video.Pause();
+            return;
+        }
+        AdvanceAuto();
     }
 
     private void OnVideoFailed(SlideLayer layer, Exception? ex)
