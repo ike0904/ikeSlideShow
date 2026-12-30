@@ -13,7 +13,8 @@ public sealed class AppSettings
     public bool Repeat { get; set; } = true;
     public bool PlayVideoSound { get; set; }
     public bool AutoRotate { get; set; }
-    public bool AutoRotateText { get; set; }
+    /// <summary>true: 動画は最後まで再生 / false: 表示秒数だけ再生</summary>
+    public bool VideoFullLength { get; set; } = true;
 
     public static string DataDir =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ikeSlideShow");

@@ -27,6 +27,10 @@ public sealed class SlideLayer
     private readonly Image _fg = new() { Stretch = Stretch.Fill, RenderTransformOrigin = new Point(0.5, 0.5) };
     private readonly Canvas _fgCanvas = new();
     private readonly Rectangle _videoBg = new() { Opacity = 0.45, RenderTransformOrigin = new Point(0.5, 0.5) };
+    // 回転させた動画をぼかし背景にも同じ向きで映すため、入れ物ごとブラシにする
+    private readonly Grid _videoHost = new();
+    private readonly RotateTransform _videoRotate = new();
+    private int _videoAngle;
 
     public SlideLayer()
     {
@@ -38,14 +42,16 @@ public sealed class SlideLayer
         _fgCanvas.Children.Add(_fg);
 
         // 動画用のぼかし背景(動画そのものをぼかして敷く)
-        _videoBg.Fill = new VisualBrush(Video) { Stretch = Stretch.UniformToFill };
+        Video.LayoutTransform = _videoRotate;
+        _videoHost.Children.Add(Video);
+        _videoBg.Fill = new VisualBrush(_videoHost) { Stretch = Stretch.UniformToFill };
         _videoBg.Effect = new BlurEffect { Radius = 50, RenderingBias = RenderingBias.Performance };
         _videoBg.RenderTransform = new ScaleTransform(1.15, 1.15);
 
         Root.Children.Add(_bg);
         Root.Children.Add(_videoBg);
         Root.Children.Add(_fgCanvas);
-        Root.Children.Add(Video);
+        Root.Children.Add(_videoHost);
         Clear();
     }
 
@@ -64,6 +70,8 @@ public sealed class SlideLayer
 
     public void ShowVideo(string path, bool sound)
     {
+        _videoAngle = VideoRotation.Read(path);
+        _videoRotate.Angle = _videoAngle;
         Video.IsMuted = !sound;
         Video.Source = new Uri(path);
         Video.Visibility = Visibility.Visible;
@@ -75,6 +83,7 @@ public sealed class SlideLayer
     {
         if (Video.NaturalVideoWidth <= 0 || Video.NaturalVideoHeight <= 0) return;
         double aspect = (double)Video.NaturalVideoWidth / Video.NaturalVideoHeight;
+        if (_videoAngle is 90 or 270) aspect = 1 / aspect;
         _videoBg.Visibility = Math.Abs(aspect / screenAspect - 1) > 0.03 ? Visibility.Visible : Visibility.Collapsed;
     }
 

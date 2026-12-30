@@ -387,8 +387,7 @@ public sealed class SlideShowWindow : Window
     private static double Lerp(double a, double b, double p) => a + (b - a) * p;
 
     private RotateMode RotateModeFromSettings() =>
-        (_settings.AutoRotate ? RotateMode.Faces : RotateMode.None) |
-        (_settings.AutoRotateText ? RotateMode.Text : RotateMode.None);
+        _settings.AutoRotate ? RotateMode.Faces | RotateMode.Text : RotateMode.None;
 
     // ---- フレーム更新 ----
 
@@ -417,7 +416,12 @@ public sealed class SlideShowWindow : Window
                     _outgoing.Layer.Clear();
                     _outgoing = null;
                 }
-                if (!cur.IsVideo && _pendingPos == null && !_finishing && t >= cur.HoldEnd) AdvanceAuto();
+                if (_pendingPos == null && !_finishing)
+                {
+                    // 動画は「表示秒数だけ再生」の設定なら写真と同じ秒数で次へ(最後まで再生なら終了イベントで次へ)
+                    if (!cur.IsVideo && t >= cur.HoldEnd) AdvanceAuto();
+                    else if (cur.IsVideo && !_settings.VideoFullLength && t >= _settings.DisplaySeconds) AdvanceAuto();
+                }
             }
         }
 

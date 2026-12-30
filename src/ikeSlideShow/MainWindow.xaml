@@ -56,11 +56,15 @@
             <CheckBox x:Name="SoundCheck" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2"
                       Content="動画の音を再生する" VerticalAlignment="Center"/>
 
-            <TextBlock Grid.Row="5" Text="自動回転" VerticalAlignment="Center"/>
-            <CheckBox x:Name="AutoRotateCheck" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2"
-                      Content="横倒しの写真をAIで自動回転する (顔検出)" VerticalAlignment="Center"/>
-            <CheckBox x:Name="AutoRotateTextCheck" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
-                      Content="文字だけの写真も文字の向きで自動回転する (OCR)" VerticalAlignment="Center"/>
+            <TextBlock Grid.Row="5" Text="動画の長さ" VerticalAlignment="Center"/>
+            <StackPanel Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <RadioButton x:Name="VideoFullRadio" Content="最後まで再生" GroupName="VideoLength" Margin="0,0,24,0"/>
+                <RadioButton x:Name="VideoSecondsRadio" Content="表示秒数だけ再生" GroupName="VideoLength"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="6" Text="自動回転" VerticalAlignment="Center"/>
+            <CheckBox x:Name="AutoRotateCheck" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
+                      Content="横倒しの写真をAIで自動回転する (顔・文字の向きで判定)" VerticalAlignment="Center"/>
         </Grid>
 
         <Button x:Name="StartButton" Content="スライドショー開始 (Enter)" IsDefault="True" Height="42"
