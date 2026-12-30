@@ -20,8 +20,10 @@ public sealed class SlideShowView : Grid
     private const double EdgeMargin = 2;
 
     private readonly SlideShowOptions _settings;
-    private readonly List<MediaItem> _items;
-    private readonly List<int> _order = new();
+    private List<MediaItem> _items;
+    // 再生順(周ごとに並べた写真・動画)。周ごとにフォルダを読み直すので、項目そのものを持つ
+    private readonly List<MediaItem> _order = new();
+    private readonly List<int> _lapStarts = new();   // 各周の始まりの位置
     private readonly Random _rnd = new();
     private readonly Stopwatch _clock = new();
     private readonly SlideLayer _layerA = new(), _layerB = new();
@@ -31,6 +33,7 @@ public sealed class SlideShowView : Grid
     private double _screenW, _screenH, _normalFade, _k;
     private Slide? _current, _outgoing;
     private int _currentPos = -1;
+    private int _startPos;
     private int? _pendingPos;
     private int _pendingDir = 1;
     private double _pendingFade;
@@ -45,6 +48,40 @@ public sealed class SlideShowView : Grid
     public event Action? Finished;
 
     public bool IsPaused => _paused;
+
+    /// <summary>写真・動画の数(今の周)</summary>
+    public int Count => _currentPos < 0 ? _items.Count : LapLength(_currentPos);
+
+    /// <summary>今表示している番目(1〜Count。シャッフルならシャッフルした順番での番目)。まだ何も出ていなければ 0</summary>
+    public int Position => _currentPos < 0 ? 0 : _currentPos - LapStart(_currentPos) + 1;
+
+    /// <summary>
+    /// 次の周に入るときに呼んで、写真・動画の一覧を取り直す(フォルダに追加・削除されたものを反映する)。
+    /// null なら最初の一覧のまま。空の一覧が返ったときも前の一覧のまま
+    /// </summary>
+    public Func<List<MediaItem>>? Rescan { get; set; }
+
+    private int LapStart(int pos)
+    {
+        int start = 0;
+        foreach (int s in _lapStarts)
+        {
+            if (s > pos) break;
+            start = s;
+        }
+        return start;
+    }
+
+    private int LapLength(int pos)
+    {
+        int start = LapStart(pos);
+        int i = _lapStarts.IndexOf(start);
+        int end = i + 1 < _lapStarts.Count ? _lapStarts[i + 1] : _order.Count;
+        return Math.Max(1, end - start);
+    }
+
+    /// <summary>表示する写真・動画が変わったときに呼ばれる(引数は Position)</summary>
+    public event Action<int>? PositionChanged;
 
     public SlideShowView(SlideShowOptions settings, List<MediaItem> items)
     {
@@ -124,10 +161,10 @@ public sealed class SlideShowView : Grid
         _cache = new ImageCache((int)Math.Round(_screenW * dpi.DpiScaleX), (int)Math.Round(_screenH * dpi.DpiScaleY), 1 + _k, _settings.RotateMode);
 
         AppendPermutation();
-        SchedulePreload(0);
+        SchedulePreload(_startPos);
 
-        _clock.Start();
-        RequestGoTo(0, +1, _normalFade, false);
+        if (!_paused) _clock.Start();
+        RequestGoTo(_startPos, +1, _normalFade, false);
         CompositionTarget.Rendering += OnRendering;
     }
 
@@ -148,6 +185,23 @@ public sealed class SlideShowView : Grid
 
     private void AppendPermutation()
     {
+        if (_order.Count > 0 && Rescan != null)
+        {
+            try
+            {
+                var fresh = Rescan();
+                if (fresh.Count > 0)
+                {
+                    if (fresh.Count != _items.Count) AppLog.Write($"Slideshow items changed: {_items.Count} -> {fresh.Count}");
+                    _items = fresh;
+                }
+            }
+            catch (Exception ex)
+            {
+                AppLog.Write("Slideshow rescan failed: " + ex.Message);
+            }
+        }
+        _lapStarts.Add(_order.Count);
         var perm = Enumerable.Range(0, _items.Count).ToList();
         if (_settings.Shuffle)
         {
@@ -157,10 +211,10 @@ public sealed class SlideShowView : Grid
                 (perm[i], perm[j]) = (perm[j], perm[i]);
             }
             // 周回の継ぎ目で同じ写真が連続しないようにする
-            if (_order.Count > 0 && perm.Count > 1 && perm[0] == _order[^1])
+            if (_order.Count > 0 && perm.Count > 1 && _items[perm[0]] == _order[^1])
                 (perm[0], perm[^1]) = (perm[^1], perm[0]);
         }
-        _order.AddRange(perm);
+        _order.AddRange(perm.Select(i => _items[i]));
     }
 
     private bool EnsureOrder(int pos)
@@ -180,7 +234,7 @@ public sealed class SlideShowView : Grid
         for (int p = Math.Max(0, pos - 1); p <= pos + PreloadAhead; p++)
         {
             if (!EnsureOrder(p)) break;
-            var item = _items[_order[p]];
+            var item = _order[p];
             if (item.IsVideo) continue;
             keep.Add(item.Path);
             _cache.Get(item.Path);
@@ -214,7 +268,7 @@ public sealed class SlideShowView : Grid
         if (target < 0)
         {
             if (!_settings.Repeat) return;
-            target = _items.Count - 1;
+            target = LapLength(0) - 1;   // 最初の周の最後
         }
         _failStreak = 0;
         RequestGoTo(target, dir, NavFade, true);
@@ -222,7 +276,7 @@ public sealed class SlideShowView : Grid
 
     private void TryBeginPending(int pos, double now)
     {
-        var item = _items[_order[pos]];
+        var item = _order[pos];
         LoadedImage? img = null;
         if (!item.IsVideo)
         {
@@ -248,7 +302,7 @@ public sealed class SlideShowView : Grid
             return;
         }
         int next = pos + dir;
-        if (next < 0) next = _settings.Repeat ? _items.Count - 1 : 0;
+        if (next < 0) next = _settings.Repeat ? LapLength(0) - 1 : 0;
         RequestGoTo(next, dir, _pendingFade > 0 ? _pendingFade : _normalFade, _pendingShowInfo);
     }
 
@@ -287,6 +341,15 @@ public sealed class SlideShowView : Grid
 
         _current = s;
         _currentPos = pos;
+        // 周の最後の 1 枚を出したら、先読みのために作ってあった次の周以降を捨てて作り直す
+        // (次の周を最新のフォルダの中身で始めるため。作り直しは下の SchedulePreload で行われる)
+        int nextLap = _lapStarts.IndexOf(pos + 1);
+        if (Rescan != null && nextLap > 0)
+        {
+            _order.RemoveRange(pos + 1, _order.Count - pos - 1);
+            _lapStarts.RemoveRange(nextLap, _lapStarts.Count - nextLap);
+        }
+        PositionChanged?.Invoke(Position);
         SchedulePreload(pos);
         if (_pendingShowInfo) ShowInfo(pos, item);
     }
@@ -503,10 +566,42 @@ public sealed class SlideShowView : Grid
 
     // ---- 操作 ----
 
-    /// <summary>一時停止・再開を切り替える</summary>
+    /// <summary>
+    /// 今の周回の index 番目(1〜Count)へ移る。シャッフルなら、シャッフルした順番での番目
+    /// </summary>
+    public void JumpTo(int index)
+    {
+        if (_finishing || _stopped || _items.Count == 0) return;
+        index = Math.Clamp(index, 1, Count);
+        if (!_started)
+        {
+            _startPos = index - 1;
+            return;
+        }
+        int cycleStart = LapStart(Math.Max(0, _pendingPos ?? _currentPos));
+        _failStreak = 0;
+        RequestGoTo(cycleStart + index - 1, +1, NavFade, true);
+    }
+
+    public void Pause()
+    {
+        if (!_paused) TogglePause();
+    }
+
+    public void Resume()
+    {
+        if (_paused) TogglePause();
+    }
+
+    /// <summary>一時停止・再開を切り替える(始まる前に呼べば、一時停止したまま始まる)</summary>
     public void TogglePause()
     {
-        if (_finishing || !_started || _stopped) return;
+        if (_finishing || _stopped) return;
+        if (!_started)
+        {
+            _paused = !_paused;
+            return;
+        }
         _paused = !_paused;
         foreach (var s in new[] { _current, _outgoing })
         {
@@ -522,7 +617,7 @@ public sealed class SlideShowView : Grid
     private void ShowInfo(int pos, MediaItem item)
     {
         if (!_settings.ShowOsd) return;
-        _infoOsd.Text = $"{pos % _items.Count + 1} / {_items.Count}   {System.IO.Path.GetFileName(item.Path)}";
+        _infoOsd.Text = $"{pos - LapStart(pos) + 1} / {LapLength(pos)}   {System.IO.Path.GetFileName(item.Path)}";
         var anim = new DoubleAnimationUsingKeyFrames();
         anim.KeyFrames.Add(new DiscreteDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.Zero)));
         anim.KeyFrames.Add(new DiscreteDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(1.5))));

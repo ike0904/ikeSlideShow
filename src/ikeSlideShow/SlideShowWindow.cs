@@ -26,6 +26,10 @@ public sealed class SlideShowWindow : Window
         Cursor = Cursors.None;
 
         _view = new SlideShowView(settings.ToOptions(), items);
+        // 1 周したらフォルダを読み直す（再生中に追加・削除した写真を次の周から反映）
+        string folder = settings.Folder;
+        bool sub = settings.IncludeSubfolders;
+        _view.Rescan = () => MediaScanner.Scan(folder, sub);
         _view.Finished += Close;
         Content = _view;
 
