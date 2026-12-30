@@ -6,9 +6,9 @@ English summary is at the bottom.
 
 ## ダウンロード
 
-[ikeSlideShow.exe をダウンロード](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow.exe)（`release/` フォルダ）
+[ikeSlideShow012.zip をダウンロード](https://github.com/ike0904/ikeSlideShow/raw/main/dist/ikeSlideShow012.zip)（v0.1.2、`dist/` フォルダ）
 
-インストール不要です。ダウンロードした exe をダブルクリックすると起動します。
+インストール不要です。zip を展開し、中の `ikeSlideShow.exe` をダブルクリックすると起動します。
 
 ### 動作環境
 
@@ -68,10 +68,16 @@ English summary is at the bottom.
 .NET 10 SDK が必要です。
 
 ```
-dotnet build src/ikeSlideShow -c Release
+dotnet build ikeSlideShow.sln
 ```
 
-`dist/ikeSlideShow.exe`（単一ファイル）が作られます。中間ファイルは `build/` に出力されます。
+動作確認用の `build/publish/ikeSlideShow.exe`（単一ファイル）が作られます。
+
+配布用は `dist/ikeSlideShow{バージョン}/`（例: v0.1.2 → `ikeSlideShow012`）に Release で publish し、フォルダごと zip にします。
+
+```
+dotnet publish src/ikeSlideShow -c Release -p:PublishDir=../../dist/ikeSlideShow012/
+```
 
 ---
 
@@ -79,7 +85,7 @@ dotnet build src/ikeSlideShow -c Release
 
 ikeSlideShow is a Windows app that plays the photos and videos in a folder as a full-screen slideshow with a slow pan-and-zoom (Ken Burns) effect.
 
-- **Download**: [ikeSlideShow.exe](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow.exe) — no installation needed
+- **Download**: [ikeSlideShow012.zip](https://github.com/ike0904/ikeSlideShow/raw/main/dist/ikeSlideShow012.zip) (v0.1.2) — no installation needed; unzip and run `ikeSlideShow.exe`
 - **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection, and OCR for text-only photos), video playback (full length or display seconds, optional sound, correct orientation for rotated phone videos)
 - **Controls**: Enter on the settings screen = start slideshow; Space = pause/resume, ← / → = previous/next, Esc = exit

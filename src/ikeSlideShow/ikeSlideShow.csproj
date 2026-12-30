@@ -10,9 +10,9 @@
     <AssemblyName>ikeSlideShow</AssemblyName>
     <Version>0.1.7</Version>
     <Product>ikeSlideShow</Product>
-    <!-- ビルドの中間出力は build\ に置き、dist\ には単一ファイル化した exe だけを出す -->
+    <!-- ビルドの出力は build\ に置く。dist\ にはリリースフォルダ(ikeSlideShow{バージョン}\)と zip だけを置く -->
     <OutputPath>../../build/bin/</OutputPath>
-    <PublishDir>..\..\dist\</PublishDir>
+    <PublishDir>..\..\build\publish\</PublishDir>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
@@ -23,7 +23,7 @@
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
 
-  <!-- dotnet build だけで dist\ の単一 exe も更新する -->
+  <!-- dotnet build だけで build\publish\ の単一 exe も更新する(動作確認用) -->
   <Target Name="PublishSingleExeAfterBuild" AfterTargets="Build" Condition="'$(_IsPublishing)' != 'true'">
     <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" Properties="NoBuild=true;_IsPublishing=true;Configuration=$(Configuration)" />
   </Target>

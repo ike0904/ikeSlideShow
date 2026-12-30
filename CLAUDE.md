@@ -12,6 +12,15 @@
 
 ## 作業記録
 
+### 2026-12-30 フォルダ構成を ikePon に合わせる（プロンプト直接指示）
+- `release/ikeSlideShow.exe`（v0.1.2）を `dist/ikeSlideShow012/ikeSlideShow.exe` に移動し、`dist/ikeSlideShow012.zip`（中にフォルダごと）を作成。`release/` は削除
+- `dist/` をバージョン管理の対象に（.gitignore の除外を削除）。`dist/` 直下はリリースフォルダと zip だけ
+- 開発ビルドの単一 exe の出力先を `dist/` → `build/publish/` に変更（`dotnet build` 後の自動 publish は維持）
+- ルートに `ikeSlideShow.sln` を追加
+- README のダウンロードリンク（zip）とビルド方法を更新
+- 共通 CLAUDE.md に「新規プロジェクト（C# 等）のフォルダ構成は ikePon にならう」を追記
+- アプリのソースは変更なし（バージョン据え置き v0.1.7）
+
 ### 2026-12-30 v0.1.7 動画の向き補正・動画の長さ設定・自動回転チェック統合（プロンプト直接指示）
 - 「動画も自動検出・回転対応できる？」→ 調査の結果、iPhone 等の動画は回転情報（tkhd の行列、90/180°）を持つが WPF の MediaElement が無視していたのが原因。AI ではなく回転情報を読んで常に補正する方式にした
   - `VideoRotation.cs` を新規作成（MP4/MOV の moov→trak→tkhd を読む）。SlideLayer で MediaElement に LayoutTransform を適用。ぼかし背景も同じ向きになるよう入れ物ごと VisualBrush にした
