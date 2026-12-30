@@ -12,6 +12,13 @@
 
 ## 作業記録 (v0.2.0 / 2026-12-30)
 
+### v0.2.2 スライドショーの再生部分を共有部品 IkeSlideShow.Core に切り出し（プロンプト直接指示: ikePon との連携）
+- 「ikePon のスクリーンに出す連携（スタンバイ中・パッド・AI 判定も）」のため、再生部分を `src/IkeSlideShow.Core/`（クラスライブラリ、net10.0-windows10.0.19041.0）に切り出した
+  - 移したもの: AutoRotator / FaceFinder / TextOrienter / OrientationModel / VideoRotation / ImageLoader / MediaScanner / SlideLayer、新規 SlideShowView（旧 SlideShowWindow の再生処理）、SlideShowOptions、AppLog（出し先を Sink で差し替え可能に）
+  - SlideShowView: Grid を継承。Start / Stop / TogglePause / Navigate、最後まで再生したら Finished。表示サイズは自分の大きさを使い、変わったら追従。OSD は ShowOsd で消せる
+  - アプリ側の SlideShowWindow は全画面・キー操作・スリープ抑止だけを持ち、SlideShowView を表示する
+- 検証: 切り出し前と同じ結果（表示秒数 4 秒で 1 秒の動画 4.3 秒・5 秒の動画は最後まで、写真の端は画面外、顔写真の最大ズーム 1.078）
+
 ### v0.2.1 自動回転の文言・マニュアル表紙（プロンプト直接指示）
 - 「自動回転のオプション、２つともAIと書いてあって区別がつかない」→ 1 つ目を「横倒しの写真を自動回転する (顔・文字の向きで判定)」に（「AIで」を削除）。2 つ目「AIモデルでも向きを判定する (試験的)」はそのまま
 - 「PDF いけスライドショーじゃなくてイケスライドショー」→ マニュアル表紙を修正。設定画面の画像を撮り直し、PDF を再作成

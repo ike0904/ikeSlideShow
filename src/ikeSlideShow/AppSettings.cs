@@ -18,8 +18,19 @@ public sealed class AppSettings
     /// <summary>true: 動画は最後まで再生 / false: 表示秒数だけ再生</summary>
     public bool VideoFullLength { get; set; } = true;
 
-    public static string DataDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ikeSlideShow");
+    public static string DataDir => AppLog.DataDir;
+
+    public SlideShowOptions ToOptions() => new()
+    {
+        DisplaySeconds = DisplaySeconds,
+        MotionStrength = MotionStrength,
+        Shuffle = Shuffle,
+        Repeat = Repeat,
+        PlayVideoSound = PlayVideoSound,
+        VideoFullLength = VideoFullLength,
+        AutoRotate = AutoRotate,
+        AutoRotateAi = AutoRotateAi,
+    };
 
     private static string FilePath => Path.Combine(DataDir, "settings.json");
 
@@ -47,28 +58,6 @@ public sealed class AppSettings
         catch (Exception ex)
         {
             AppLog.Write("Failed to save settings: " + ex.Message);
-        }
-    }
-}
-
-public static class AppLog
-{
-    private static readonly object Gate = new();
-
-    public static void Write(string message)
-    {
-        try
-        {
-            lock (Gate)
-            {
-                Directory.CreateDirectory(AppSettings.DataDir);
-                File.AppendAllText(Path.Combine(AppSettings.DataDir, "log.txt"),
-                    $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {message}{Environment.NewLine}");
-            }
-        }
-        catch
-        {
-            // ログ失敗は無視
         }
     }
 }

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- スライドショーの再生部品。ikeSlideShow と ikePon(DISPLAY のスライドショー)で共有する -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>IkeSlideShow</RootNamespace>
+    <AssemblyName>IkeSlideShow.Core</AssemblyName>
+    <Version>0.2.2</Version>
+    <Product>ikeSlideShow</Product>
+    <SatelliteResourceLanguages>ja</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+</Project>
