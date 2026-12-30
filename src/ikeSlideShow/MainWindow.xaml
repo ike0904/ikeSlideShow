@@ -65,7 +65,7 @@
 
             <TextBlock Grid.Row="6" Text="自動回転" VerticalAlignment="Center"/>
             <CheckBox x:Name="AutoRotateCheck" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
-                      Content="横倒しの写真をAIで自動回転する (顔・文字の向きで判定)" VerticalAlignment="Center"/>
+                      Content="横倒しの写真を自動回転する (顔・文字の向きで判定)" VerticalAlignment="Center"/>
             <StackPanel Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
                 <CheckBox x:Name="AutoRotateAiCheck" Content="AIモデルでも向きを判定する (試験的)" VerticalAlignment="Center"
                           IsEnabled="{Binding IsChecked, ElementName=AutoRotateCheck}"

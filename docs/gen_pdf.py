@@ -46,7 +46,11 @@ EN_MARKER = "<!-- EN_START -->"
 # None の場合は DOC_DIR.parent/"dist" を自動検索。
 # アプリごとに絶対パス or DOC_DIR 起点の相対パスを指定して上書きする。
 # 例: DIST_DIR = DOC_DIR.parent / "src" / "MyApp" / "bin" / "Release" / "publish"
-DIST_DIR = DOC_DIR.parent / "dist" / "ikeSlideShow020"
+# csproj のバージョンからリリースフォルダ名を決める(v0.2.0 → dist/ikeSlideShow020)。
+# 公開版でなくフォルダが無いときはコピーしない(配布済みの PDF を書き換えない)
+_ver = re.search(r"<Version>(\d+)\.(\d+)\.(\d+)</Version>",
+                 (DOC_DIR.parent / "src" / "ikeSlideShow" / "ikeSlideShow.csproj").read_text(encoding="utf-8"))
+DIST_DIR = DOC_DIR.parent / "dist" / ("ikeSlideShow" + "".join(_ver.groups()))
 
 
 def substitute_en_images(content: str) -> str:

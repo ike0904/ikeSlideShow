@@ -6,7 +6,7 @@ English summary is at the bottom.
 
 ## ダウンロード
 
-[ikeSlideShow012.zip をダウンロード](https://github.com/ike0904/ikeSlideShow/raw/main/dist/ikeSlideShow012.zip)（v0.1.2、`dist/` フォルダ）
+[ikeSlideShow020.zip をダウンロード](https://github.com/ike0904/ikeSlideShow/raw/main/dist/ikeSlideShow020.zip)（v0.2.0、`dist/` フォルダ）。zip にはマニュアル（`ikeSlideShow_manual.pdf`、日本語・英語）も入っています
 
 インストール不要です。zip を展開し、中の `ikeSlideShow.exe` をダブルクリックすると起動します。
 
@@ -76,10 +76,10 @@ dotnet build ikeSlideShow.sln
 
 動作確認用の `build/publish/ikeSlideShow.exe`（単一ファイル）が作られます。
 
-配布用は `dist/ikeSlideShow{バージョン}/`（例: v0.1.2 → `ikeSlideShow012`）に Release で publish し、フォルダごと zip にします。
+配布用は `dist/ikeSlideShow{バージョン}/`（例: v0.2.0 → `ikeSlideShow020`）に Release で publish し、フォルダごと zip にします。
 
 ```
-dotnet publish src/ikeSlideShow -c Release -p:PublishDir=../../dist/ikeSlideShow012/
+dotnet publish src/ikeSlideShow -c Release -p:PublishDir=../../dist/ikeSlideShow020/
 ```
 
 ---
@@ -88,7 +88,7 @@ dotnet publish src/ikeSlideShow -c Release -p:PublishDir=../../dist/ikeSlideShow
 
 ikeSlideShow is a Windows app that plays the photos and videos in a folder as a full-screen slideshow with a slow pan-and-zoom (Ken Burns) effect.
 
-- **Download**: [ikeSlideShow012.zip](https://github.com/ike0904/ikeSlideShow/raw/main/dist/ikeSlideShow012.zip) (v0.1.2) — no installation needed; unzip and run `ikeSlideShow.exe`
+- **Download**: [ikeSlideShow020.zip](https://github.com/ike0904/ikeSlideShow/raw/main/dist/ikeSlideShow020.zip) (v0.2.0) — no installation needed; unzip and run `ikeSlideShow.exe`. The zip includes the manual (`ikeSlideShow_manual.pdf`, Japanese and English)
 - **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection, and OCR for text-only photos, plus an experimental AI orientation model that is downloaded on first use), video playback (full length or display seconds, optional sound, correct orientation for rotated phone videos)
 - **Controls**: Enter on the settings screen = start slideshow; Space = pause/resume, ← / → = previous/next, Esc = exit
