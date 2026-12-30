@@ -17,6 +17,8 @@ public sealed class AppSettings
     public bool AutoRotateAi { get; set; }
     /// <summary>true: 動画は最後まで再生 / false: 表示秒数だけ再生</summary>
     public bool VideoFullLength { get; set; } = true;
+    /// <summary>再生するモニター（\\.\DISPLAY2 など）。空なら設定画面と同じモニター（v0.2.7〜）</summary>
+    public string Monitor { get; set; } = "";
 
     public static string DataDir => AppLog.DataDir;
 

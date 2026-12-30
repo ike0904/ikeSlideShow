@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 
 namespace IkeSlideShow;
@@ -14,13 +15,27 @@ public sealed class SlideShowWindow : Window
     private static extern uint SetThreadExecutionState(uint esFlags);
     private const uint EsContinuous = 0x80000000, EsSystemRequired = 0x1, EsDisplayRequired = 0x2;
 
-    public SlideShowWindow(AppSettings settings, List<MediaItem> items)
+    [DllImport("user32.dll")]
+    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    private const uint SwpNoZOrder = 0x4, SwpNoActivate = 0x10;
+
+    /// <param name="monitor">再生するモニター。null なら窓の位置（Left / Top）のモニター</param>
+    public SlideShowWindow(AppSettings settings, List<MediaItem> items, MonitorEntry? monitor = null)
     {
         Title = "ikeSlideShow";
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.Manual;
-        WindowState = WindowState.Maximized;
+        if (monitor == null)
+            WindowState = WindowState.Maximized;
+        else
+            // 選んだモニターへ動かしてから最大化する（最大化は窓があるモニターいっぱいになる）
+            SourceInitialized += (_, _) =>
+            {
+                var hwnd = new WindowInteropHelper(this).Handle;
+                SetWindowPos(hwnd, IntPtr.Zero, monitor.Left, monitor.Top, monitor.Width, monitor.Height, SwpNoZOrder | SwpNoActivate);
+                WindowState = WindowState.Maximized;
+            };
         Topmost = true;
         Background = Brushes.Black;
         Cursor = Cursors.None;

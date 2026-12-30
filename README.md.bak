@@ -75,12 +75,12 @@ HEIC・AVIF・DNG などは、Windows の拡張機能（Microsoft Store の「HE
 dotnet build ikeSlideShow.sln
 ```
 
-動作確認用の `build/publish/ikeSlideShow.exe`（単一ファイル）が作られます。
+動作確認用の `dist/ikeSlideShow.exe` が作られます（ikePon と同じ。DLL も同じフォルダに並びます）。
 
-配布用は `dist/ikeSlideShow{バージョン}/`（例: v0.2.0 → `ikeSlideShow020`）に Release で publish し、フォルダごと zip にします。
+配布用は Release で publish します。単一ファイルの exe になるのは publish のときだけです。`dist/ikeSlideShow{バージョン}/`（例: v0.2.0 → `ikeSlideShow020`）に出して、フォルダごと zip にします。
 
 ```
-dotnet publish src/ikeSlideShow -c Release -p:PublishDir=../../dist/ikeSlideShow020/
+dotnet publish src/ikeSlideShow -c Release -o dist/ikeSlideShow020
 ```
 
 ---
