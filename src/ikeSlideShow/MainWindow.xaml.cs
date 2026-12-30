@@ -23,6 +23,8 @@ public partial class MainWindow : Window
         OrderRadio.IsChecked = !_settings.Shuffle;
         ShuffleRadio.IsChecked = _settings.Shuffle;
         RepeatCheck.IsChecked = _settings.Repeat;
+        SoundCheck.IsChecked = _settings.PlayVideoSound;
+        AutoRotateCheck.IsChecked = _settings.AutoRotate;
         UpdateLabels();
 
         SecondsSlider.ValueChanged += (_, _) => UpdateLabels();
@@ -46,6 +48,8 @@ public partial class MainWindow : Window
         _settings.MotionStrength = (int)MotionSlider.Value;
         _settings.Shuffle = ShuffleRadio.IsChecked == true;
         _settings.Repeat = RepeatCheck.IsChecked == true;
+        _settings.PlayVideoSound = SoundCheck.IsChecked == true;
+        _settings.AutoRotate = AutoRotateCheck.IsChecked == true;
         _settings.Save();
     }
 

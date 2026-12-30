@@ -11,6 +11,8 @@ public sealed class AppSettings
     public int MotionStrength { get; set; } = 5;   // 0..10
     public bool Shuffle { get; set; }
     public bool Repeat { get; set; } = true;
+    public bool PlayVideoSound { get; set; }
+    public bool AutoRotate { get; set; }
 
     public static string DataDir =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ikeSlideShow");

@@ -26,6 +26,8 @@
                 <RowDefinition Height="36"/>
                 <RowDefinition Height="36"/>
                 <RowDefinition Height="36"/>
+                <RowDefinition Height="36"/>
+                <RowDefinition Height="36"/>
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Text="表示秒数" VerticalAlignment="Center"/>
@@ -47,6 +49,14 @@
             <TextBlock Grid.Row="3" Text="繰り返し" VerticalAlignment="Center"/>
             <CheckBox x:Name="RepeatCheck" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
                       Content="最後まで再生したら最初に戻る" VerticalAlignment="Center"/>
+
+            <TextBlock Grid.Row="4" Text="動画の音" VerticalAlignment="Center"/>
+            <CheckBox x:Name="SoundCheck" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2"
+                      Content="動画の音を再生する" VerticalAlignment="Center"/>
+
+            <TextBlock Grid.Row="5" Text="自動回転" VerticalAlignment="Center"/>
+            <CheckBox x:Name="AutoRotateCheck" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2"
+                      Content="横倒しの写真をAIで自動回転する (顔検出)" VerticalAlignment="Center"/>
         </Grid>
 
         <Button x:Name="StartButton" Content="スライドショー開始" IsDefault="True" Height="42"

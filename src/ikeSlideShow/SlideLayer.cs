@@ -62,8 +62,9 @@ public sealed class SlideLayer
         _bg.Visibility = img.Background != null ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    public void ShowVideo(string path)
+    public void ShowVideo(string path, bool sound)
     {
+        Video.IsMuted = !sound;
         Video.Source = new Uri(path);
         Video.Visibility = Visibility.Visible;
         Video.Play();

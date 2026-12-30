@@ -18,7 +18,7 @@ public static class ImageLoader
     /// <summary>この割合以下の切り抜きで済む写真は画面いっぱいに表示する</summary>
     private const double MaxCropForFill = 0.3;
 
-    public static LoadedImage Load(string path, int screenW, int screenH, double maxZoom)
+    public static LoadedImage Load(string path, int screenW, int screenH, double maxZoom, bool autoRotate)
     {
         byte[] data = File.ReadAllBytes(path);
 
@@ -32,7 +32,12 @@ public static class ImageLoader
             orientation = ReadOrientation(frame);
         }
 
-        bool swap = orientation is >= 5 and <= 8;
+        // EXIF の向きは常に適用し、自動回転はその上に追加で回す
+        var matrix = OrientationMatrix(orientation);
+        int extra = autoRotate ? AutoRotator.DetectRotation(path, data, matrix, rawW, rawH) : 0;
+        if (extra != 0) matrix = Matrix.Multiply(matrix ?? Matrix.Identity, RotationMatrix(extra));
+
+        bool swap = (orientation is >= 5 and <= 8) ^ (extra is 90 or 270);
         int ow = swap ? rawH : rawW, oh = swap ? rawW : rawH;
         double a = (double)ow / oh, screenAspect = (double)screenW / screenH;
         bool fill = 1 - Math.Min(a / screenAspect, screenAspect / a) <= MaxCropForFill;
@@ -52,7 +57,6 @@ public static class ImageLoader
         bi.Freeze();
 
         BitmapSource src = bi;
-        var matrix = OrientationMatrix(orientation);
         if (matrix.HasValue)
         {
             var tb = new TransformedBitmap(bi, new MatrixTransform(matrix.Value));
@@ -105,6 +109,14 @@ public static class ImageLoader
         7 => new Matrix(0, -1, -1, 0, 0, 0),  // 反転転置
         8 => new Matrix(0, -1, 1, 0, 0, 0),   // 反時計回り90°
         _ => null,
+    };
+
+    private static Matrix RotationMatrix(int degreesCw) => degreesCw switch
+    {
+        90 => new Matrix(0, 1, -1, 0, 0, 0),
+        180 => new Matrix(-1, 0, 0, -1, 0, 0),
+        270 => new Matrix(0, -1, 1, 0, 0, 0),
+        _ => Matrix.Identity,
     };
 
     /// <summary>縮小+ボックスブラー×3で、ぼかした暗めの背景を作る</summary>
@@ -183,9 +195,11 @@ public sealed class ImageCache
     private readonly SemaphoreSlim _gate = new(2);
     private readonly int _screenW, _screenH;
     private readonly double _maxZoom;
+    private readonly bool _autoRotate;
 
-    public ImageCache(int screenW, int screenH, double maxZoom)
+    public ImageCache(int screenW, int screenH, double maxZoom, bool autoRotate)
     {
+        _autoRotate = autoRotate;
         _screenW = screenW;
         _screenH = screenH;
         _maxZoom = maxZoom;
@@ -200,7 +214,7 @@ public sealed class ImageCache
                 await _gate.WaitAsync();
                 try
                 {
-                    return ImageLoader.Load(path, _screenW, _screenH, _maxZoom);
+                    return ImageLoader.Load(path, _screenW, _screenH, _maxZoom, _autoRotate);
                 }
                 catch (Exception ex)
                 {
