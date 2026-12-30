@@ -59,7 +59,7 @@
                       Content="横倒しの写真をAIで自動回転する (顔検出)" VerticalAlignment="Center"/>
         </Grid>
 
-        <Button x:Name="StartButton" Content="スライドショー開始" IsDefault="True" Height="42"
+        <Button x:Name="StartButton" Content="スライドショー開始 (Enter)" IsDefault="True" Height="42"
                 FontSize="16" Margin="0,18,0,0" Click="Start_Click"/>
         <TextBlock Text="操作:  スペース = 一時停止 / ← → = 前後 / Esc = 終了" Foreground="Gray" Margin="0,12,0,0"/>
     </StackPanel>
