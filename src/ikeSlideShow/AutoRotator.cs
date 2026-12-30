@@ -37,7 +37,6 @@ public static class AutoRotator
         try
         {
             result = Detect(data, exifMatrix, rawW, rawH, mode);
-            if (result != 0) AppLog.Write($"Auto-rotate {result} deg: {path}");
         }
         catch (Exception ex)
         {

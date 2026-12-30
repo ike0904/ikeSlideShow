@@ -57,7 +57,6 @@ public partial class MainWindow : Window
         try
         {
             await OrientationModel.DownloadAsync(progress, CancellationToken.None);
-            AppLog.Write("Orientation model downloaded");
         }
         catch (Exception ex)
         {
