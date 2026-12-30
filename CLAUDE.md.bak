@@ -12,6 +12,12 @@
 
 ## 作業記録
 
+### 2026-12-30 v0.1.2 単一exe化（プロンプト直接指示）
+- dist 内のファイルを exe 1つにまとめた（PublishSingleFile、フレームワーク依存、win-x64、pdb は exe に埋め込み）
+- ビルド中間出力は作業フォルダ TOP の `build/bin/` に変更。`dotnet build` 後に自動で Publish し `dist/ikeSlideShow.exe` だけを出力
+  - ※共通ルール「C# 出力は dist に統一」より、ユーザー指示（dist に exe だけ）を優先
+- 指示により Release ビルド実施。単一exeでAI自動回転（WinRT）が動作することを横倒し写真で確認
+
 ### 2026-12-30 v0.1.1 動画の音・AI自動回転（プロンプト直接指示）
 - 設定画面に「動画の音を再生する」チェックを追加（デフォルトOFF、OFF時は MediaElement をミュート）
 - 設定画面に「横倒しの写真をAIで自動回転する (顔検出)」チェックを追加（デフォルトOFF）
