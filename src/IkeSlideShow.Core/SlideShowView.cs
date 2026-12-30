@@ -61,6 +61,16 @@ public sealed class SlideShowView : Grid
     /// </summary>
     public Func<List<MediaItem>>? Rescan { get; set; }
 
+    /// <summary>
+    /// true なら、周の最後の 1 枚の表示秒数が終わったところで次の周へ進まず、その 1 枚を出したまま LapEnded を呼ぶ
+    /// (ikePon のパッドの「そのまま終了」「次のPICを再生」用。消すのは呼び出し側)。途中で false にすれば次の周へ進む
+    /// </summary>
+    public bool StopAtLapEnd { get; set; }
+
+    /// <summary>StopAtLapEnd のとき、周の最後の 1 枚の表示秒数が終わったら 1 回呼ばれる</summary>
+    public event Action? LapEnded;
+    private bool _lapEndRaised;
+
     private int LapStart(int pos)
     {
         int start = 0;
@@ -258,7 +268,19 @@ public sealed class SlideShowView : Grid
         _pendingShowInfo = showInfo;
     }
 
-    private void AdvanceAuto() => RequestGoTo(_currentPos + 1, +1, _normalFade, false);
+    private void AdvanceAuto()
+    {
+        if (StopAtLapEnd && _currentPos >= 0 && Position >= Count)
+        {
+            if (!_lapEndRaised)
+            {
+                _lapEndRaised = true;
+                LapEnded?.Invoke();
+            }
+            return;
+        }
+        RequestGoTo(_currentPos + 1, +1, _normalFade, false);
+    }
 
     /// <summary>前(-1)・次(+1)へ移る</summary>
     public void Navigate(int dir)
@@ -308,6 +330,7 @@ public sealed class SlideShowView : Grid
 
     private void BeginSlide(int pos, MediaItem item, LoadedImage? img, double now)
     {
+        _lapEndRaised = false;
         if (_current != null && !_current.Started)
         {
             // 準備中の動画は捨てて、表示中の outgoing をそのまま残す
