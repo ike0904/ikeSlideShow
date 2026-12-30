@@ -12,6 +12,10 @@
 
 ## 作業記録
 
+### 2026-12-30 GitHub 公開（プロンプト直接指示）
+- リポジトリ `ike0904/ikeSlideShow` を Public に変更（公開前に秘密情報が無いことを確認）
+- `release/` フォルダを作成し v0.1.2 の `ikeSlideShow.exe` をコミット（更新時は dist からコピーして再コミット）
+
 ### 2026-12-30 v0.1.2 単一exe化（プロンプト直接指示）
 - dist 内のファイルを exe 1つにまとめた（PublishSingleFile、フレームワーク依存、win-x64、pdb は exe に埋め込み）
 - ビルド中間出力は作業フォルダ TOP の `build/bin/` に変更。`dotnet build` 後に自動で Publish し `dist/ikeSlideShow.exe` だけを出力
