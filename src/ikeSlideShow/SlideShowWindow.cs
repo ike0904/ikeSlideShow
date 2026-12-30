@@ -389,7 +389,8 @@ public sealed class SlideShowWindow : Window
     private static double Lerp(double a, double b, double p) => a + (b - a) * p;
 
     private RotateMode RotateModeFromSettings() =>
-        _settings.AutoRotate ? RotateMode.Faces | RotateMode.Text : RotateMode.None;
+        !_settings.AutoRotate ? RotateMode.None
+        : RotateMode.Faces | RotateMode.Text | (_settings.AutoRotateAi && OrientationModel.IsAvailable ? RotateMode.Ai : RotateMode.None);
 
     // ---- フレーム更新 ----
 

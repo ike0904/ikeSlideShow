@@ -30,6 +30,7 @@
                 <RowDefinition Height="36"/>
                 <RowDefinition Height="36"/>
                 <RowDefinition Height="36"/>
+                <RowDefinition Height="36"/>
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Text="表示秒数" VerticalAlignment="Center"/>
@@ -65,6 +66,12 @@
             <TextBlock Grid.Row="6" Text="自動回転" VerticalAlignment="Center"/>
             <CheckBox x:Name="AutoRotateCheck" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2"
                       Content="横倒しの写真をAIで自動回転する (顔・文字の向きで判定)" VerticalAlignment="Center"/>
+            <StackPanel Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox x:Name="AutoRotateAiCheck" Content="AIモデルでも向きを判定する (試験的)" VerticalAlignment="Center"
+                          IsEnabled="{Binding IsChecked, ElementName=AutoRotateCheck}"
+                          Checked="AutoRotateAiCheck_Checked"/>
+                <TextBlock x:Name="AiStatusText" Foreground="Gray" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
         </Grid>
 
         <Button x:Name="StartButton" Content="スライドショー開始 (Enter)" IsDefault="True" Height="42"

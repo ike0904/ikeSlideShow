@@ -21,7 +21,7 @@ English summary is at the bottom.
 - **クロスフェード**: 写真と写真のあいだを滑らかに切り替えます
 - **縦長写真・縦動画**: 切り抜かずに全体を表示し、背景にぼかした画像を敷きます
 - **写真の向き**: EXIF の回転情報を自動で反映します
-- **AI 自動回転**（任意）: 横倒し・逆さまの写真を、Windows 標準の顔検出 AI で見つけて正しい向きに直します。顔が写っていない文字だけの写真（手紙・メモ・スクリーンショットなど）は、Windows 標準の文字認識（OCR）で横倒しを直します
+- **AI 自動回転**（任意）: 横倒し・逆さまの写真を、Windows 標準の顔検出 AI で見つけて正しい向きに直します。顔が写っていない文字だけの写真（手紙・メモ・スクリーンショットなど）は、Windows 標準の文字認識（OCR）で横倒しを直します。試験的に、写真の向きを当てる AI モデルも使えます（絵や物の写真の横倒しも直せます）
 - **動画再生**: 最後まで再生するか、表示秒数だけ再生するかを選べます。音の ON/OFF も選べます。iPhone などの縦動画・逆さま動画は、ファイルの回転情報を読んで正しい向きで表示します
 - 再生中はパソコンがスリープしません
 
@@ -29,8 +29,10 @@ English summary is at the bottom.
 
 | 種類 | 拡張子 |
 |:---|:---|
-| 写真 | jpg / jpeg / png / webp |
-| 動画 | mp4 / mov / m4v / wmv / avi / mkv / webm / 3gp |
+| 写真 | jpg / jpeg / jfif / heic / heif / avif / png / webp / dng / gif / bmp / tif / tiff |
+| 動画 | mp4 / mov / m4v / 3gp / 3g2 / wmv / avi / mkv / webm / mts / m2ts |
+
+HEIC・AVIF・DNG などは、Windows の拡張機能（Microsoft Store の「HEIF 画像拡張機能」「HEVC ビデオ拡張機能」「AV1 Video Extension」「Raw Image Extension」など）が入っている必要があります。読めない写真は飛ばして次へ進みます。
 
 ## 使い方
 
@@ -50,6 +52,7 @@ English summary is at the bottom.
 | 動画の音 | 動画の音を再生します（初期値: OFF） |
 | 動画の長さ | 最後まで再生 / 表示秒数だけ再生（初期値: 最後まで再生） |
 | 自動回転 | 横倒しの写真を AI で自動回転します（初期値: OFF）。顔の向きで判定し、顔が写っていない写真は文字の向きで判定します。文字での判定は横倒し（90°）だけで、逆さま・文字が少ない写真・縦書きは回転しません（文字の判定には日本語の文字認識が入った Windows が必要） |
+| AI モデルでも向きを判定する（試験的） | 顔・文字で判定できない写真の横倒しを、写真の向きを当てる AI モデルで判定します（初期値: OFF）。初めてオンにしたときに約 80MB のモデルをダウンロードします（`%LOCALAPPDATA%\ikeSlideShow\models\`）。写真を 4 方向に回して判定し、4 回とも一致したときだけ回します。逆さまの判定は誤りが多いため使いません。顔検出が回すと判定しても、AI が正しい向きと判定した写真は回しません。物を真上から撮った写真など、向きがはっきりしない写真を回してしまうことがあります |
 
 設定は次回起動時のために `%APPDATA%\ikeSlideShow\settings.json` に保存されます。
 
@@ -87,6 +90,12 @@ ikeSlideShow is a Windows app that plays the photos and videos in a folder as a 
 
 - **Download**: [ikeSlideShow012.zip](https://github.com/ike0904/ikeSlideShow/raw/main/dist/ikeSlideShow012.zip) (v0.1.2) — no installation needed; unzip and run `ikeSlideShow.exe`
 - **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
-- **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection, and OCR for text-only photos), video playback (full length or display seconds, optional sound, correct orientation for rotated phone videos)
+- **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection, and OCR for text-only photos, plus an experimental AI orientation model that is downloaded on first use), video playback (full length or display seconds, optional sound, correct orientation for rotated phone videos)
 - **Controls**: Enter on the settings screen = start slideshow; Space = pause/resume, ← / → = previous/next, Esc = exit
 - The settings screen is in Japanese.
+
+---
+
+## Credits
+
+- AI orientation model: [DuarteBarbosa/deep-image-orientation-detection](https://huggingface.co/DuarteBarbosa/deep-image-orientation-detection) (MIT License)

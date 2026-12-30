@@ -45,9 +45,10 @@ public static class ImageLoader
         bool fill = 1 - Math.Min(a / screenAspect, screenAspect / a) <= MaxCropForFill;
 
         // 画面表示に必要な解像度までに縮小してデコード(メモリと描画負荷の削減)
-        double scale = fill
-            ? Math.Max((double)screenW / ow, (double)screenH / oh) * maxZoom
-            : Math.Min((double)screenW / ow, (double)screenH / oh);
+        // 全体表示の写真も少しズームするので、どちらもズーム分の解像度を確保する
+        double scale = (fill
+            ? Math.Max((double)screenW / ow, (double)screenH / oh)
+            : Math.Min((double)screenW / ow, (double)screenH / oh)) * maxZoom;
         scale = Math.Min(1.0, scale);
 
         var bi = new BitmapImage();

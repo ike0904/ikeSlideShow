@@ -25,6 +25,8 @@ public partial class MainWindow : Window
         RepeatCheck.IsChecked = _settings.Repeat;
         SoundCheck.IsChecked = _settings.PlayVideoSound;
         AutoRotateCheck.IsChecked = _settings.AutoRotate;
+        AutoRotateAiCheck.IsChecked = _settings.AutoRotateAi && OrientationModel.IsAvailable;
+        UpdateAiStatus();
         VideoFullRadio.IsChecked = _settings.VideoFullLength;
         VideoSecondsRadio.IsChecked = !_settings.VideoFullLength;
         UpdateLabels();
@@ -34,6 +36,43 @@ public partial class MainWindow : Window
         SubfolderCheck.Click += (_, _) => _ = UpdateCountAsync();
         Closing += (_, _) => SaveSettings();
         _ = UpdateCountAsync();
+    }
+
+    private bool _downloading;
+
+    private void UpdateAiStatus()
+    {
+        if (!_downloading)
+            AiStatusText.Text = OrientationModel.IsAvailable ? "" : "初回のみ約80MBをダウンロード";
+    }
+
+    /// <summary>AI モデルを初めて使うときはダウンロードする。失敗したらチェックを外す</summary>
+    private async void AutoRotateAiCheck_Checked(object sender, RoutedEventArgs e)
+    {
+        if (OrientationModel.IsAvailable || _downloading) return;
+        _downloading = true;
+        StartButton.IsEnabled = false;
+        AutoRotateAiCheck.IsEnabled = false;
+        var progress = new Progress<double>(p => AiStatusText.Text = $"モデルをダウンロード中... {p:P0}");
+        try
+        {
+            await OrientationModel.DownloadAsync(progress, CancellationToken.None);
+            AppLog.Write("Orientation model downloaded");
+        }
+        catch (Exception ex)
+        {
+            AppLog.Write("Failed to download orientation model: " + ex.Message);
+            AutoRotateAiCheck.IsChecked = false;
+            MessageBox.Show(this, "AIモデルをダウンロードできませんでした。\nインターネットにつながっているか確認してください。", "ikeSlideShow");
+        }
+        finally
+        {
+            _downloading = false;
+            StartButton.IsEnabled = true;
+            AutoRotateAiCheck.ClearValue(IsEnabledProperty);
+            AutoRotateAiCheck.SetBinding(IsEnabledProperty, new System.Windows.Data.Binding("IsChecked") { Source = AutoRotateCheck });
+            UpdateAiStatus();
+        }
     }
 
     private void UpdateLabels()
@@ -52,6 +91,7 @@ public partial class MainWindow : Window
         _settings.Repeat = RepeatCheck.IsChecked == true;
         _settings.PlayVideoSound = SoundCheck.IsChecked == true;
         _settings.AutoRotate = AutoRotateCheck.IsChecked == true;
+        _settings.AutoRotateAi = AutoRotateAiCheck.IsChecked == true;
         _settings.VideoFullLength = VideoFullRadio.IsChecked == true;
         _settings.Save();
     }
@@ -143,7 +183,7 @@ public partial class MainWindow : Window
         }
         if (items.Count == 0)
         {
-            MessageBox.Show(this, "このフォルダには対応する写真・動画がありません。\n(jpg / png / webp / mp4 / mov など)", "ikeSlideShow");
+            MessageBox.Show(this, "このフォルダには対応する写真・動画がありません。\n(jpg / heic / png / mp4 / mov など)", "ikeSlideShow");
             return;
         }
 

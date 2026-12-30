@@ -6,11 +6,13 @@ public sealed record MediaItem(string Path, bool IsVideo);
 
 public static class MediaScanner
 {
+    // HEIC/HEIF・AVIF・DNG は Windows の拡張機能(HEIF 画像拡張機能など)の WIC デコーダーで読む。
+    // 拡張機能が無い PC では読み込みに失敗し、その写真は飛ばされる
     private static readonly HashSet<string> ImageExt = new(StringComparer.OrdinalIgnoreCase)
-        { ".jpg", ".jpeg", ".png", ".webp" };
+        { ".jpg", ".jpeg", ".jfif", ".png", ".webp", ".heic", ".heif", ".hif", ".avif", ".dng", ".gif", ".bmp", ".tif", ".tiff" };
 
     private static readonly HashSet<string> VideoExt = new(StringComparer.OrdinalIgnoreCase)
-        { ".mp4", ".mov", ".m4v", ".wmv", ".avi", ".mkv", ".webm", ".3gp" };
+        { ".mp4", ".mov", ".m4v", ".wmv", ".avi", ".mkv", ".webm", ".3gp", ".3g2", ".mts", ".m2ts" };
 
     [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
     private static extern int StrCmpLogicalW(string a, string b);

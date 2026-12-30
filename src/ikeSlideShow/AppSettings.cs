@@ -13,6 +13,8 @@ public sealed class AppSettings
     public bool Repeat { get; set; } = true;
     public bool PlayVideoSound { get; set; }
     public bool AutoRotate { get; set; }
+    /// <summary>自動回転で AI モデルも使う(試験的)</summary>
+    public bool AutoRotateAi { get; set; }
     /// <summary>true: 動画は最後まで再生 / false: 表示秒数だけ再生</summary>
     public bool VideoFullLength { get; set; } = true;
 
