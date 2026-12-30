@@ -20,7 +20,7 @@ public static class ImageLoader
     /// <summary>この割合以下の切り抜きで済む写真は画面いっぱいに表示する</summary>
     private const double MaxCropForFill = 0.3;
 
-    public static LoadedImage Load(string path, int screenW, int screenH, double maxZoom, bool autoRotate)
+    public static LoadedImage Load(string path, int screenW, int screenH, double maxZoom, RotateMode rotate)
     {
         byte[] data = File.ReadAllBytes(path);
 
@@ -36,7 +36,7 @@ public static class ImageLoader
 
         // EXIF の向きは常に適用し、自動回転はその上に追加で回す
         var matrix = OrientationMatrix(orientation);
-        int extra = autoRotate ? AutoRotator.DetectRotation(path, data, matrix, rawW, rawH) : 0;
+        int extra = AutoRotator.DetectRotation(path, data, matrix, rawW, rawH, rotate);
         if (extra != 0) matrix = Matrix.Multiply(matrix ?? Matrix.Identity, RotationMatrix(extra));
 
         bool swap = (orientation is >= 5 and <= 8) ^ (extra is 90 or 270);
@@ -212,11 +212,11 @@ public sealed class ImageCache
     private readonly SemaphoreSlim _gate = new(2);
     private readonly int _screenW, _screenH;
     private readonly double _maxZoom;
-    private readonly bool _autoRotate;
+    private readonly RotateMode _rotate;
 
-    public ImageCache(int screenW, int screenH, double maxZoom, bool autoRotate)
+    public ImageCache(int screenW, int screenH, double maxZoom, RotateMode rotate)
     {
-        _autoRotate = autoRotate;
+        _rotate = rotate;
         _screenW = screenW;
         _screenH = screenH;
         _maxZoom = maxZoom;
@@ -231,7 +231,7 @@ public sealed class ImageCache
                 await _gate.WaitAsync();
                 try
                 {
-                    return ImageLoader.Load(path, _screenW, _screenH, _maxZoom, _autoRotate);
+                    return ImageLoader.Load(path, _screenW, _screenH, _maxZoom, _rotate);
                 }
                 catch (Exception ex)
                 {

@@ -4,47 +4,64 @@ using System.Windows.Media.Imaging;
 
 namespace IkeSlideShow;
 
+/// <summary>自動回転で使う判定方法</summary>
+[Flags]
+public enum RotateMode
+{
+    None = 0,
+    /// <summary>顔の向きで判定する</summary>
+    Faces = 1,
+    /// <summary>顔が無い写真は文字の向きで判定する</summary>
+    Text = 2,
+}
+
 /// <summary>
 /// Windows 標準の AI 顔検出で、横倒し・逆さまの写真を見つける。
 /// EXIF で向きを直した後の画像を 0/90/180/270° 回転させて調べ、
-/// そのままでは顔が無く、他の向きでだけ顔が見つかる場合に回転させる
+/// そのままでは顔が無く、他の向きでだけ顔が見つかる場合に回転させる。
+/// どの向きにも顔が無い写真は、指定があれば文字の向き(TextOrienter)で判定する
 /// </summary>
 public static class AutoRotator
 {
-    private static readonly ConcurrentDictionary<string, int> Results = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<(string, RotateMode), int> Results = new();
 
     /// <summary>追加で時計回りに回す角度(0/90/180/270)。判定できなければ 0</summary>
-    public static int DetectRotation(string path, byte[] data, Matrix? exifMatrix, int rawW, int rawH)
+    public static int DetectRotation(string path, byte[] data, Matrix? exifMatrix, int rawW, int rawH, RotateMode mode)
     {
-        if (Results.TryGetValue(path, out int cached)) return cached;
+        if (mode == RotateMode.None) return 0;
+        var key = (path.ToLowerInvariant(), mode);
+        if (Results.TryGetValue(key, out int cached)) return cached;
         int result = 0;
         try
         {
-            result = Detect(data, exifMatrix, rawW, rawH);
+            result = Detect(data, exifMatrix, rawW, rawH, mode);
             if (result != 0) AppLog.Write($"Auto-rotate {result} deg: {path}");
         }
         catch (Exception ex)
         {
             AppLog.Write($"Auto-rotate failed: {path} ({ex.Message})");
         }
-        Results[path] = result;
+        Results[key] = result;
         return result;
     }
 
-    private static int Detect(byte[] data, Matrix? exifMatrix, int rawW, int rawH)
+    private static int Detect(byte[] data, Matrix? exifMatrix, int rawW, int rawH, RotateMode mode)
     {
-        // 検出用の小さな画像を作る(EXIF の向きは適用済み)
+        // 検出用の小さな画像を作る(EXIF の向きは適用済み)。文字の判定には大きめの画像が要る
+        int longSide = mode.HasFlag(RotateMode.Text) ? TextOrienter.DetectLongSide : FaceFinder.DetectLongSide;
         var bi = new BitmapImage();
         bi.BeginInit();
         bi.StreamSource = new MemoryStream(data);
         bi.CacheOption = BitmapCacheOption.OnLoad;
-        if (rawW >= rawH) bi.DecodePixelWidth = Math.Min(rawW, FaceFinder.DetectLongSide);
-        else bi.DecodePixelHeight = Math.Min(rawH, FaceFinder.DetectLongSide);
+        if (rawW >= rawH) bi.DecodePixelWidth = Math.Min(rawW, longSide);
+        else bi.DecodePixelHeight = Math.Min(rawH, longSide);
         bi.EndInit();
         bi.Freeze();
 
         BitmapSource src = bi;
         if (exifMatrix.HasValue) src = new TransformedBitmap(bi, new MatrixTransform(exifMatrix.Value));
+        if (!mode.HasFlag(RotateMode.Faces)) return TextOrienter.Detect(src);
+
         var (pixels, w, h) = FaceFinder.ToGray(src);
         var detector = FaceFinder.CreateDetector(w, h);
 
@@ -55,6 +72,10 @@ public static class AutoRotator
             counts[r] = FaceFinder.Detect(detector, buf, bw, bh).Count;
             if (r == 0 && counts[0] > 0) return 0;   // そのままで顔があれば正しい向き
         }
+
+        // どの向きにも顔が無ければ、文字の向きで判定する
+        if (counts.All(c => c == 0))
+            return mode.HasFlag(RotateMode.Text) ? TextOrienter.Detect(src) : 0;
 
         int best = 0;
         for (int r = 1; r < 4; r++)

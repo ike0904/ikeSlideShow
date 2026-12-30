@@ -13,6 +13,7 @@ public sealed class AppSettings
     public bool Repeat { get; set; } = true;
     public bool PlayVideoSound { get; set; }
     public bool AutoRotate { get; set; }
+    public bool AutoRotateText { get; set; }
 
     public static string DataDir =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ikeSlideShow");

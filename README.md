@@ -22,6 +22,7 @@ English summary is at the bottom.
 - **縦長写真・縦動画**: 切り抜かずに全体を表示し、背景にぼかした画像を敷きます
 - **写真の向き**: EXIF の回転情報を自動で反映します
 - **AI 自動回転**（任意）: 横倒し・逆さまの写真を、Windows 標準の顔検出 AI で見つけて正しい向きに直します
+- **文字の向きで自動回転**（任意）: 顔が写っていない文字だけの写真（手紙・メモ・スクリーンショットなど）の横倒しを、Windows 標準の文字認識（OCR）で見つけて直します
 - **動画再生**: 動画は最後まで再生してから次へ進みます。音の ON/OFF を選べます
 - 再生中はパソコンがスリープしません
 
@@ -49,6 +50,7 @@ English summary is at the bottom.
 | 繰り返し | 最後まで再生したら最初に戻ります |
 | 動画の音 | 動画の音を再生します（初期値: OFF） |
 | 自動回転 | 横倒しの写真を AI で自動回転します（初期値: OFF）。顔が写っていない写真は判定できないため回転しません |
+| 文字の向きで自動回転 | 顔が写っていない写真の横倒しを、文字の向きで判定して回転します（初期値: OFF）。直すのは横倒し（90°）だけで、逆さまは直しません。文字が少ない写真や縦書きは判定しません。日本語の文字認識が入った Windows が必要です |
 
 設定は次回起動時のために `%APPDATA%\ikeSlideShow\settings.json` に保存されます。
 
@@ -80,6 +82,6 @@ ikeSlideShow is a Windows app that plays the photos and videos in a folder as a 
 
 - **Download**: [ikeSlideShow.exe](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow.exe) — no installation needed
 - **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
-- **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection), video playback with optional sound
+- **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection, plus optional OCR for text-only photos), video playback with optional sound
 - **Controls**: Enter on the settings screen = start slideshow; Space = pause/resume, ← / → = previous/next, Esc = exit
 - The settings screen is in Japanese.

@@ -103,7 +103,7 @@ public sealed class SlideShowWindow : Window
 
         _k = Math.Clamp(_settings.MotionStrength, 0, 10) * 0.025;
         _normalFade = Math.Min(1.5, _settings.DisplaySeconds * 0.4);
-        _cache = new ImageCache((int)Math.Round(_screenW * dpi.DpiScaleX), (int)Math.Round(_screenH * dpi.DpiScaleY), 1 + _k, _settings.AutoRotate);
+        _cache = new ImageCache((int)Math.Round(_screenW * dpi.DpiScaleX), (int)Math.Round(_screenH * dpi.DpiScaleY), 1 + _k, RotateModeFromSettings());
 
         AppendPermutation();
         SchedulePreload(0);
@@ -385,6 +385,10 @@ public sealed class SlideShowWindow : Window
     }
 
     private static double Lerp(double a, double b, double p) => a + (b - a) * p;
+
+    private RotateMode RotateModeFromSettings() =>
+        (_settings.AutoRotate ? RotateMode.Faces : RotateMode.None) |
+        (_settings.AutoRotateText ? RotateMode.Text : RotateMode.None);
 
     // ---- フレーム更新 ----
 

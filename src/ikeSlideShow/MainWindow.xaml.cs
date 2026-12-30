@@ -25,6 +25,7 @@ public partial class MainWindow : Window
         RepeatCheck.IsChecked = _settings.Repeat;
         SoundCheck.IsChecked = _settings.PlayVideoSound;
         AutoRotateCheck.IsChecked = _settings.AutoRotate;
+        AutoRotateTextCheck.IsChecked = _settings.AutoRotateText;
         UpdateLabels();
 
         SecondsSlider.ValueChanged += (_, _) => UpdateLabels();
@@ -50,6 +51,7 @@ public partial class MainWindow : Window
         _settings.Repeat = RepeatCheck.IsChecked == true;
         _settings.PlayVideoSound = SoundCheck.IsChecked == true;
         _settings.AutoRotate = AutoRotateCheck.IsChecked == true;
+        _settings.AutoRotateText = AutoRotateTextCheck.IsChecked == true;
         _settings.Save();
     }
 

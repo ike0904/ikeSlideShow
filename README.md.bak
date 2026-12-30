@@ -52,7 +52,7 @@ English summary is at the bottom.
 
 設定は次回起動時のために `%APPDATA%\ikeSlideShow\settings.json` に保存されます。
 
-設定画面で **Enter キー** を押すと、スライドショーを開始できます（「スライドショー開始」ボタンと同じ）。
+設定画面で **Enter キー** を押すと、スライドショーを開始できます（「スライドショー開始 (Enter)」ボタンと同じ）。
 
 ### 再生中の操作
 
