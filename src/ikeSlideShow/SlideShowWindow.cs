@@ -420,9 +420,10 @@ public sealed class SlideShowWindow : Window
                 }
                 if (_pendingPos == null && !_finishing)
                 {
-                    // 動画は「表示秒数だけ再生」の設定なら写真と同じ秒数で次へ(最後まで再生なら終了イベントで次へ)
+                    // 動画は「表示秒数だけ再生」の設定なら表示秒数で次へ。「最後まで再生」でも、
+                    // 表示秒数より短く最後のコマで止めている動画は表示秒数で次へ(長い動画は終了イベントで次へ)
                     if (!cur.IsVideo && t >= cur.HoldEnd) AdvanceAuto();
-                    else if (cur.IsVideo && !_settings.VideoFullLength && t >= _settings.DisplaySeconds) AdvanceAuto();
+                    else if (cur.IsVideo && (!_settings.VideoFullLength || cur.Ended) && t >= _settings.DisplaySeconds) AdvanceAuto();
                 }
             }
         }
@@ -459,8 +460,8 @@ public sealed class SlideShowWindow : Window
         if (s == null) return;
         s.Ended = true;
         if (s != _current || _pendingPos != null || _finishing) return;
-        // 「表示秒数だけ再生」で表示秒数より短い動画は、最後のコマのまま表示秒数まで止めておく(次へは OnRendering で進む)
-        if (!_settings.VideoFullLength && s.Started && Now - s.Start < _settings.DisplaySeconds)
+        // 表示秒数より短い動画は、最後のコマのまま表示秒数まで止めておく(次へは OnRendering で進む)
+        if (s.Started && Now - s.Start < _settings.DisplaySeconds)
         {
             layer.Video.Pause();
             return;

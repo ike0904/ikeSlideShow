@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>IkeSlideShow</RootNamespace>
     <AssemblyName>ikeSlideShow</AssemblyName>
-    <Version>0.1.8</Version>
+    <Version>0.1.9</Version>
     <Product>ikeSlideShow</Product>
     <!-- ビルドの出力は build\ に置く。dist\ にはリリースフォルダ(ikeSlideShow{バージョン}\)と zip だけを置く -->
     <OutputPath>../../build/bin/</OutputPath>
