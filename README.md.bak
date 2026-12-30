@@ -1,0 +1,83 @@
+# ikeSlideShow
+
+フォルダ内の写真・動画を、ゆっくり動くスライドショー（Ken Burns 効果）で全画面再生する Windows アプリです。
+
+English summary is at the bottom.
+
+## ダウンロード
+
+[ikeSlideShow.exe をダウンロード](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow.exe)（`release/` フォルダ）
+
+インストール不要です。ダウンロードした exe をダブルクリックすると起動します。
+
+### 動作環境
+
+- Windows 10 (バージョン 2004 以降) / Windows 11
+- [.NET 10 デスクトップ ランタイム](https://dotnet.microsoft.com/download/dotnet/10.0)（未インストールの場合、初回起動時に案内が出ます）
+
+## 主な機能
+
+- **Ken Burns 効果**: 写真ごとにズーム・移動の方向をランダムに変えて、ゆっくり動かします
+- **クロスフェード**: 写真と写真のあいだを滑らかに切り替えます
+- **縦長写真・縦動画**: 切り抜かずに全体を表示し、背景にぼかした画像を敷きます
+- **写真の向き**: EXIF の回転情報を自動で反映します
+- **AI 自動回転**（任意）: 横倒し・逆さまの写真を、Windows 標準の顔検出 AI で見つけて正しい向きに直します
+- **動画再生**: 動画は最後まで再生してから次へ進みます。音の ON/OFF を選べます
+- 再生中はパソコンがスリープしません
+
+### 対応ファイル
+
+| 種類 | 拡張子 |
+|:---|:---|
+| 写真 | jpg / jpeg / png / webp |
+| 動画 | mp4 / mov / m4v / wmv / avi / mkv / webm / 3gp |
+
+## 使い方
+
+1. 「参照...」で写真・動画の入ったフォルダを選びます
+2. 必要に応じて設定を変えます
+3. 「スライドショー開始」を押します
+
+### 設定項目
+
+| 項目 | 内容 |
+|:---|:---|
+| サブフォルダも含める | 選んだフォルダの中のフォルダも対象にします |
+| 表示秒数 | 写真 1 枚を表示する秒数（2〜30 秒） |
+| 動きの強さ | Ken Burns 効果の強さ（0 = 動かさない 〜 10） |
+| 順番 | 名前順 / シャッフル |
+| 繰り返し | 最後まで再生したら最初に戻ります |
+| 動画の音 | 動画の音を再生します（初期値: OFF） |
+| 自動回転 | 横倒しの写真を AI で自動回転します（初期値: OFF）。顔が写っていない写真は判定できないため回転しません |
+
+設定は次回起動時のために `%APPDATA%\ikeSlideShow\settings.json` に保存されます。
+
+### 再生中の操作
+
+| キー | 動作 |
+|:---|:---|
+| スペース | 一時停止 / 再開 |
+| ← / → | 前の写真 / 次の写真 |
+| Esc | 終了して設定画面に戻る |
+
+## ビルド方法（開発者向け）
+
+.NET 10 SDK が必要です。
+
+```
+dotnet build src/ikeSlideShow -c Release
+```
+
+`dist/ikeSlideShow.exe`（単一ファイル）が作られます。中間ファイルは `build/` に出力されます。
+
+---
+
+## English
+
+ikeSlideShow is a Windows app that plays the photos and videos in a folder as a full-screen slideshow with a slow pan-and-zoom (Ken Burns) effect.
+
+- **Download**: [ikeSlideShow.exe](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow.exe) — no installation needed
+- **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+- **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection), video playback with optional sound
+- **Controls**: Space = pause/resume, ← / → = previous/next, Esc = exit
+- The settings screen is in Japanese.

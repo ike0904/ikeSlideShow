@@ -52,6 +52,8 @@ English summary is at the bottom.
 
 設定は次回起動時のために `%APPDATA%\ikeSlideShow\settings.json` に保存されます。
 
+設定画面で **Enter キー** を押すと、スライドショーを開始できます（「スライドショー開始」ボタンと同じ）。
+
 ### 再生中の操作
 
 | キー | 動作 |
@@ -79,5 +81,5 @@ ikeSlideShow is a Windows app that plays the photos and videos in a folder as a 
 - **Download**: [ikeSlideShow.exe](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow.exe) — no installation needed
 - **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection), video playback with optional sound
-- **Controls**: Space = pause/resume, ← / → = previous/next, Esc = exit
+- **Controls**: Enter on the settings screen = start slideshow; Space = pause/resume, ← / → = previous/next, Esc = exit
 - The settings screen is in Japanese.
