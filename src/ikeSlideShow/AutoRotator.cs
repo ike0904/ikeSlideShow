@@ -1,9 +1,6 @@
 using System.Collections.Concurrent;
-using System.Runtime.InteropServices.WindowsRuntime;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Windows.Graphics.Imaging;
-using Windows.Media.FaceAnalysis;
 
 namespace IkeSlideShow;
 
@@ -14,8 +11,6 @@ namespace IkeSlideShow;
 /// </summary>
 public static class AutoRotator
 {
-    private const int DetectLongSide = 800;
-
     private static readonly ConcurrentDictionary<string, int> Results = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>追加で時計回りに回す角度(0/90/180/270)。判定できなければ 0</summary>
@@ -38,33 +33,26 @@ public static class AutoRotator
 
     private static int Detect(byte[] data, Matrix? exifMatrix, int rawW, int rawH)
     {
-        // 検出用の小さなグレースケール画像を作る(EXIF の向きは適用済み)
+        // 検出用の小さな画像を作る(EXIF の向きは適用済み)
         var bi = new BitmapImage();
         bi.BeginInit();
         bi.StreamSource = new MemoryStream(data);
         bi.CacheOption = BitmapCacheOption.OnLoad;
-        if (rawW >= rawH) bi.DecodePixelWidth = Math.Min(rawW, DetectLongSide);
-        else bi.DecodePixelHeight = Math.Min(rawH, DetectLongSide);
+        if (rawW >= rawH) bi.DecodePixelWidth = Math.Min(rawW, FaceFinder.DetectLongSide);
+        else bi.DecodePixelHeight = Math.Min(rawH, FaceFinder.DetectLongSide);
         bi.EndInit();
         bi.Freeze();
 
         BitmapSource src = bi;
         if (exifMatrix.HasValue) src = new TransformedBitmap(bi, new MatrixTransform(exifMatrix.Value));
-        var gray = new FormatConvertedBitmap(src, PixelFormats.Gray8, null, 0);
-        int w = gray.PixelWidth, h = gray.PixelHeight;
-        var pixels = new byte[w * h];
-        gray.CopyPixels(pixels, w, 0);
-
-        var detector = FaceDetector.CreateAsync().AsTask().GetAwaiter().GetResult();
-        uint minFace = (uint)Math.Max(24, Math.Min(w, h) / 20);
-        detector.MinDetectableFaceSize = new BitmapSize { Width = minFace, Height = minFace };
+        var (pixels, w, h) = FaceFinder.ToGray(src);
+        var detector = FaceFinder.CreateDetector(w, h);
 
         var counts = new int[4];
         for (int r = 0; r < 4; r++)
         {
             var (buf, bw, bh) = Rotate(pixels, w, h, r);
-            using var sb = SoftwareBitmap.CreateCopyFromBuffer(buf.AsBuffer(), BitmapPixelFormat.Gray8, bw, bh);
-            counts[r] = detector.DetectFacesAsync(sb).AsTask().GetAwaiter().GetResult().Count;
+            counts[r] = FaceFinder.Detect(detector, buf, bw, bh).Count;
             if (r == 0 && counts[0] > 0) return 0;   // そのままで顔があれば正しい向き
         }
 

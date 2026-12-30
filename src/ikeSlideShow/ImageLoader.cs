@@ -11,6 +11,8 @@ public sealed class LoadedImage
     public int Height { get; init; }
     /// <summary>true: 画面いっぱいに表示(少し切り抜く) / false: 全体表示+ぼかし背景</summary>
     public bool Fill { get; init; }
+    /// <summary>写っている顔すべてを囲む範囲(0..1 の比率)。顔が無ければ null</summary>
+    public System.Windows.Rect? FaceArea { get; init; }
 }
 
 public static class ImageLoader
@@ -72,6 +74,20 @@ public static class ImageLoader
         var main = BitmapSource.Create(w, h, 96, 96, PixelFormats.Pbgra32, null, pixels, stride);
         main.Freeze();
 
+        // 動きがあるときだけ、顔を中心に動かすための顔検出を行う
+        System.Windows.Rect? faceArea = null;
+        if (fill && maxZoom > 1)
+        {
+            try
+            {
+                faceArea = FaceFinder.FindFaceArea(main);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Write($"Face detection failed: {path} ({ex.Message})");
+            }
+        }
+
         return new LoadedImage
         {
             Main = main,
@@ -79,6 +95,7 @@ public static class ImageLoader
             Width = w,
             Height = h,
             Fill = fill,
+            FaceArea = faceArea,
         };
     }
 

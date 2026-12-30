@@ -313,7 +313,15 @@ public sealed class SlideShowWindow : Window
         s.S1 = zoomIn ? hi : lo;
 
         double angle = _rnd.NextDouble() * Math.PI * 2;
-        const double Amp = 0.85;
+        // 顔がある写真は顔の位置を中心に小さく行き来し、無い写真は端から端まで動かす
+        s.HasFace = s.Fill && img.FaceArea.HasValue;
+        if (s.HasFace)
+        {
+            var face = img.FaceArea!.Value;
+            s.FaceX = face.X + face.Width / 2;
+            s.FaceY = face.Y + face.Height / 2;
+        }
+        double Amp = s.HasFace ? 0.4 : 0.85;
         s.Fx0 = -Math.Cos(angle) * Amp;
         s.Fy0 = -Math.Sin(angle) * Amp;
         s.Fx1 = -s.Fx0;
@@ -349,9 +357,31 @@ public sealed class SlideShowWindow : Window
             ay = Math.Min(Math.Max(0, (_screenH - h) / 2), _screenH * _k * 0.3);
         }
         s.Layer.FgScale.ScaleX = s.Layer.FgScale.ScaleY = scale;
-        s.Layer.FgMove.X = Lerp(s.Fx0, s.Fx1, p) * ax;
-        s.Layer.FgMove.Y = Lerp(s.Fy0, s.Fy1, p) * ay;
+        if (s.HasFace)
+        {
+            s.Layer.FgMove.X = FaceCentered(s.FaceX, w, ax, s.Fx0, s.Fx1, p) * ax;
+            s.Layer.FgMove.Y = FaceCentered(s.FaceY, h, ay, s.Fy0, s.Fy1, p) * ay;
+        }
+        else
+        {
+            s.Layer.FgMove.X = Lerp(s.Fx0, s.Fx1, p) * ax;
+            s.Layer.FgMove.Y = Lerp(s.Fy0, s.Fy1, p) * ay;
+        }
         s.Layer.BgScale.ScaleX = s.Layer.BgScale.ScaleY = Lerp(s.Bg0, s.Bg1, p);
+    }
+
+    /// <summary>
+    /// 顔(比率 face)を画面中央に置く移動量を基準に、o0→o1 だけ行き来させる(移動可能範囲 ±1 に正規化)。
+    /// 顔が端にあって中央まで寄せきれないときは、行き来の幅を保ったまま範囲内にずらす
+    /// </summary>
+    private static double FaceCentered(double face, double size, double range, double o0, double o1, double p)
+    {
+        if (range <= 0) return 0;
+        double c = Math.Clamp(-(face - 0.5) * size / range, -1, 1);
+        double v0 = c + o0, v1 = c + o1, shift = 0;
+        if (Math.Max(v0, v1) > 1) shift = 1 - Math.Max(v0, v1);
+        else if (Math.Min(v0, v1) < -1) shift = -1 - Math.Min(v0, v1);
+        return Math.Clamp(Lerp(v0, v1, p) + shift, -1, 1);
     }
 
     private static double Lerp(double a, double b, double p) => a + (b - a) * p;

@@ -112,6 +112,8 @@ public sealed class Slide
 
     // Ken Burns パラメータ
     public bool Fill;
+    public bool HasFace;
+    public double FaceX, FaceY;   // 顔範囲の中心(0..1 の比率)
     public double BaseW, BaseH;
     public double S0, S1, Fx0, Fy0, Fx1, Fy1, Bg0, Bg1;
     public double HoldEnd, MotionTotal;
