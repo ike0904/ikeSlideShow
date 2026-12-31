@@ -49,7 +49,7 @@ public partial class MainWindow : Window
     private void UpdateAiStatus()
     {
         if (!_downloading)
-            AiStatusText.Text = OrientationModel.IsAvailable ? "" : "AIモデルは初回のみ約80MBをダウンロード";
+            AiStatusText.Text = OrientationModel.IsAvailable ? "" : "※ オンにすると、初回のみ AIモデル（約80MB）の追加ダウンロードが発生します";
         AiStatusText.Visibility = AiStatusText.Text == "" ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -65,10 +65,18 @@ public partial class MainWindow : Window
         AiPanel.Opacity = on ? 1.0 : 0.4;
     }
 
-    /// <summary>AI モデルを初めて使うときはダウンロードする。失敗したらチェックを外す</summary>
+    /// <summary>AI モデルを初めて使うときは確認してからダウンロードする。いいえ・失敗ならチェックを外す</summary>
     private async void AutoRotateAiCheck_Checked(object sender, RoutedEventArgs e)
     {
         if (OrientationModel.IsAvailable || _downloading) return;
+        var answer = MessageBox.Show(this,
+            "AIモデル（約80MB）をダウンロードします。よろしいですか？\n（ダウンロードは初回のみです）",
+            "ikeSlideShow", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+        if (answer != MessageBoxResult.Yes)
+        {
+            AutoRotateAiCheck.IsChecked = false;
+            return;
+        }
         _downloading = true;
         StartButton.IsEnabled = false;
         UpdateAiEnabled();
