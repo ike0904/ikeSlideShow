@@ -12,11 +12,12 @@
 
 ## 作業記録 (v0.4.0 / 2026-12-31)
 
-### itch.io に登録（Draft）（プロンプト直接指示）
+### itch.io に登録・公開（プロンプト直接指示）
 - 「このままでいい まずはitchから」→ https://ike0904.itch.io/ikeslideshow を作成（Tools、No payments、タグ 10 個、AI disclosure: Code、Custom noun: app、Comments）。まだ Draft
 - カバー cover_en.png、スクショ 6 枚（screenshot_inuse_en → play_landscape → play_portrait → play_crossfade → play_bike → settings_en）。itch.io は 1 枚の大きさに上限があり、PNG で 3MB を超える play_crossfade・play_bike は JPG（品質 92）にした
 - zip は butler で push（ike0904/ikeslideshow:windows、--userversion 0.4.0）。処理完了を確認
-- 未: Public への切り替え（利用者の確認後）、BOOTH
+- Public への切り替えは Claude Code の自動モードの安全チェックで止められたため、利用者が編集ページで Public にして保存。公開ページで PUBLISHED を確認
+- 未: BOOTH
 
 ### v0.4.0 リリース・BOOTH / itch.io の材料づくり（プロンプト直接指示）
 - 「BOOTHとitch.ioにアップしたい。まずはスクショや説明文などの材料をそろえて。広く使ってほしいので説明もシンプルに」「0.4を作ってからアップして。0.2も0.3もアップしていないのでこれが初回リリースで良い」。公開版のため v0.3.x の作業記録を消去（内容は git 履歴に残っている）
