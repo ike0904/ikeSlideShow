@@ -19,6 +19,8 @@ public sealed class AppSettings
     public bool VideoFullLength { get; set; } = true;
     /// <summary>再生するモニター（\\.\DISPLAY2 など）。空なら設定画面と同じモニター（v0.2.7〜）</summary>
     public string Monitor { get; set; } = "";
+    /// <summary>表示の言語 "ja" / "en"。空なら Windows の表示言語に合わせる（v0.3.1〜）</summary>
+    public string Language { get; set; } = "";
 
     public static string DataDir => AppLog.DataDir;
 
@@ -32,6 +34,7 @@ public sealed class AppSettings
         VideoFullLength = VideoFullLength,
         AutoRotate = AutoRotate,
         AutoRotateAi = AutoRotateAi,
+        PauseText = L.S("Str_Paused"),
     };
 
     private static string FilePath => Path.Combine(DataDir, "settings.json");

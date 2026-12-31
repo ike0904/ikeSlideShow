@@ -127,18 +127,28 @@
     <StackPanel Margin="16">
 
         <!-- フォルダ -->
-        <TextBlock Text="写真・動画のフォルダ" Margin="0,0,0,4"/>
+        <Grid Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{DynamicResource Str_Folder}" Grid.Column="0"/>
+            <!-- 言語の切り替え（v0.3.1〜）。今が日本語なら「English」、英語なら「日本語」と出る -->
+            <Button x:Name="LangButton" Grid.Column="1" Content="{DynamicResource Str_LangButton}"
+                    MinWidth="64" Height="24" Padding="6,0" Click="LangButton_Click"
+                    Background="#3C3C3C" BorderBrush="#555" Foreground="#CCC" Cursor="Hand"/>
+        </Grid>
         <Grid Margin="0,0,0,2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBox x:Name="FolderBox" Grid.Column="0" IsReadOnly="True" Cursor="Arrow"/>
-            <Button Grid.Column="1" Content="参照..." Width="64" Height="24" Margin="4,0,0,0"
+            <Button Grid.Column="1" Content="{DynamicResource Str_Browse}" Width="64" Height="24" Margin="4,0,0,0"
                     Click="Browse_Click"
                     Background="#3C3C3C" BorderBrush="#555" Foreground="#CCC" Cursor="Hand"/>
         </Grid>
-        <TextBlock Text="フォルダ（または中のファイル）をこの画面にドラッグ＆ドロップしても選べます"
+        <TextBlock Text="{DynamicResource Str_DropHint}"
                    FontSize="10" Foreground="#AAAAAA" Margin="0,2,0,0" TextWrapping="Wrap"/>
         <TextBlock x:Name="CountText" FontSize="10" Foreground="#AAAAAA" Margin="0,2,0,10"/>
 
@@ -148,7 +158,7 @@
                 <ColumnDefinition Width="130"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="サブフォルダも含める" Grid.Column="0"/>
+            <TextBlock Text="{DynamicResource Str_Subfolders}" Grid.Column="0"/>
             <CheckBox x:Name="SubfolderCheck" Grid.Column="1"/>
         </Grid>
 
@@ -161,12 +171,12 @@
                 <ColumnDefinition Width="80"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="表示秒数" Grid.Column="0"/>
+            <TextBlock Text="{DynamicResource Str_Seconds}" Grid.Column="0"/>
             <TextBox InputMethod.IsInputMethodEnabled="False" x:Name="SecondsBox" Grid.Column="1"
                      KeyDown="NumericBox_KeyDown" LostFocus="NumericBox_LostFocus"
                      PreviewMouseDown="NumericBox_MouseDown" PreviewMouseMove="NumericBox_MouseMove"
                      PreviewMouseUp="NumericBox_MouseUp" PreviewMouseWheel="NumericBox_MouseWheel"/>
-            <Label Content="秒（2〜60）" Grid.Column="2" Margin="8,0,0,0"/>
+            <Label Content="{DynamicResource Str_SecondsUnit}" Grid.Column="2" Margin="8,0,0,0"/>
         </Grid>
 
         <!-- 動きの強さ -->
@@ -176,12 +186,12 @@
                 <ColumnDefinition Width="80"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="動きの強さ" Grid.Column="0"/>
+            <TextBlock Text="{DynamicResource Str_Motion}" Grid.Column="0"/>
             <TextBox InputMethod.IsInputMethodEnabled="False" x:Name="MotionBox" Grid.Column="1"
                      KeyDown="NumericBox_KeyDown" LostFocus="NumericBox_LostFocus"
                      PreviewMouseDown="NumericBox_MouseDown" PreviewMouseMove="NumericBox_MouseMove"
                      PreviewMouseUp="NumericBox_MouseUp" PreviewMouseWheel="NumericBox_MouseWheel"/>
-            <Label Content="0〜10（0 = 動かさない）" Grid.Column="2" Margin="8,0,0,0"/>
+            <Label Content="{DynamicResource Str_MotionUnit}" Grid.Column="2" Margin="8,0,0,0"/>
         </Grid>
 
         <Separator/>
@@ -200,20 +210,20 @@
                 <RowDefinition Height="24"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Text="順番"/>
-            <RadioButton x:Name="OrderRadio"   Grid.Row="0" Grid.Column="1" GroupName="Order" Content="名前順"/>
-            <RadioButton x:Name="ShuffleRadio" Grid.Row="0" Grid.Column="2" GroupName="Order" Content="シャッフル"/>
+            <TextBlock Grid.Row="0" Text="{DynamicResource Str_Order}"/>
+            <RadioButton x:Name="OrderRadio"   Grid.Row="0" Grid.Column="1" GroupName="Order" Content="{DynamicResource Str_OrderName}"/>
+            <RadioButton x:Name="ShuffleRadio" Grid.Row="0" Grid.Column="2" GroupName="Order" Content="{DynamicResource Str_OrderShuffle}"/>
 
-            <TextBlock Grid.Row="1" Text="動画の長さ"/>
-            <RadioButton x:Name="VideoFullRadio"    Grid.Row="1" Grid.Column="1" GroupName="VideoLength" Content="最後まで"/>
-            <RadioButton x:Name="VideoSecondsRadio" Grid.Row="1" Grid.Column="2" GroupName="VideoLength" Content="表示秒数だけ"/>
+            <TextBlock Grid.Row="1" Text="{DynamicResource Str_VideoLength}"/>
+            <RadioButton x:Name="VideoFullRadio"    Grid.Row="1" Grid.Column="1" GroupName="VideoLength" Content="{DynamicResource Str_VideoFull}"/>
+            <RadioButton x:Name="VideoSecondsRadio" Grid.Row="1" Grid.Column="2" GroupName="VideoLength" Content="{DynamicResource Str_VideoSeconds}"/>
 
-            <TextBlock Grid.Row="2" Text="動画の音を再生"/>
+            <TextBlock Grid.Row="2" Text="{DynamicResource Str_VideoSound}"/>
             <CheckBox x:Name="SoundCheck" Grid.Row="2" Grid.Column="1"/>
 
-            <TextBlock Grid.Row="3" Text="繰り返し"/>
+            <TextBlock Grid.Row="3" Text="{DynamicResource Str_Repeat}"/>
             <CheckBox x:Name="RepeatCheck" Grid.Row="3" Grid.Column="1"/>
-            <Label Content="最後まで再生したら最初に戻る" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="24,0,0,0"/>
+            <Label Content="{DynamicResource Str_RepeatDesc}" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="24,0,0,0"/>
         </Grid>
 
         <Separator/>
@@ -224,7 +234,7 @@
                 <ColumnDefinition Width="130"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="再生するモニター" Grid.Column="0"/>
+            <TextBlock Text="{DynamicResource Str_Monitor}" Grid.Column="0"/>
             <ComboBox x:Name="MonitorCombo" Grid.Column="1"/>
         </Grid>
 
@@ -240,15 +250,15 @@
                 <RowDefinition Height="24"/>
                 <RowDefinition Height="24"/>
             </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="自動回転"/>
+            <TextBlock Grid.Row="0" Text="{DynamicResource Str_AutoRotate}"/>
             <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
                 <CheckBox x:Name="AutoRotateCheck" Checked="AutoRotateCheck_Changed" Unchecked="AutoRotateCheck_Changed"/>
-                <Label Content="横倒しの写真を自動回転（顔・文字の向きで判定）" Margin="8,0,0,0"/>
+                <Label Content="{DynamicResource Str_AutoRotateDesc}" Margin="8,0,0,0"/>
             </StackPanel>
-            <TextBlock x:Name="AiLabel" Grid.Row="1" Text="AIモデルでも判定"/>
+            <TextBlock x:Name="AiLabel" Grid.Row="1" Text="{DynamicResource Str_Ai}"/>
             <StackPanel x:Name="AiPanel" Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
                 <CheckBox x:Name="AutoRotateAiCheck" Checked="AutoRotateAiCheck_Checked"/>
-                <Label Content="試験的" Margin="8,0,0,0"/>
+                <Label Content="{DynamicResource Str_AiDesc}" Margin="8,0,0,0"/>
             </StackPanel>
         </Grid>
         <TextBlock x:Name="AiStatusText" FontSize="10" Foreground="#AAAAAA" Margin="0,0,0,10" TextWrapping="Wrap"/>
@@ -261,9 +271,9 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="再生中: スペース = 一時停止 / ← → = 前後 / Esc = 終了"
+            <TextBlock Grid.Column="0" Text="{DynamicResource Str_KeyHelp}"
                        FontSize="10" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,8,0"/>
-            <Button x:Name="StartButton" Grid.Column="1" Content="スライドショー開始 (Enter)" Width="170"
+            <Button x:Name="StartButton" Grid.Column="1" Content="{DynamicResource Str_Start}" Width="170"
                     Click="Start_Click" IsDefault="True"
                     Background="#1C446E" BorderBrush="#3A9FFF" Foreground="White"
                     Padding="0,4" Cursor="Hand"/>

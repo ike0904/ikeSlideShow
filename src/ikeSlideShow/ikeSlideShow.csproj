@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>IkeSlideShow</RootNamespace>
     <AssemblyName>ikeSlideShow</AssemblyName>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <Product>ikeSlideShow</Product>
     <!-- 出力は ikePon と同じく dist\ に置く(v0.2.6〜。Debug は dist\ikeSlideShow.exe、配布用は
          dotnet publish -c Release -o dist/ikeSlideShow{バージョン} で dist\ikeSlideShow{バージョン}\。v0.2.5 までは build\) -->

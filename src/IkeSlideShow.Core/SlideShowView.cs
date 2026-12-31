@@ -104,7 +104,7 @@ public sealed class SlideShowView : Grid
         Children.Add(_layerB.Root);
 
         _pauseOsd = MakeOsd(HorizontalAlignment.Left, VerticalAlignment.Top);
-        _pauseOsd.Text = "一時停止中 (スペースで再開)";
+        _pauseOsd.Text = settings.PauseText;
         _pauseOsd.Visibility = Visibility.Collapsed;
         _infoOsd = MakeOsd(HorizontalAlignment.Right, VerticalAlignment.Bottom);
         _infoOsd.Opacity = 0;

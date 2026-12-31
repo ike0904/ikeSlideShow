@@ -45,6 +45,7 @@ HEIC・AVIF・DNG などは、Windows の拡張機能（Microsoft Store の「HE
 
 | 項目 | 内容 |
 |:---|:---|
+| English / 日本語 | 表示の言語を切り替えます（右上のボタン。日本語表示のときは「English」、英語表示のときは「日本語」と出ます）。初めて起動したときは Windows の表示言語に合わせます |
 | サブフォルダも含める | 選んだフォルダの中のフォルダも対象にします |
 | 表示秒数 | 写真 1 枚を表示する秒数（2〜60 秒）。入力欄は上下ドラッグ・マウスホイールでも変えられます（Shift で 5 秒刻み） |
 | 動きの強さ | Ken Burns 効果の強さ（0 = 動かさない 〜 10）。上下ドラッグ・マウスホイールでも変えられます |
@@ -94,7 +95,7 @@ ikeSlideShow is a Windows app that plays the photos and videos in a folder as a 
 - **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection, and OCR for text-only photos, plus an experimental AI orientation model that is downloaded on first use), video playback (full length or display seconds, optional sound, correct orientation for rotated phone videos)
 - **Controls**: Enter on the settings screen = start slideshow; Space = pause/resume, ← / → = previous/next, Esc = exit
-- The settings screen is in Japanese.
+- **Language**: The app is in English or Japanese. It follows the Windows display language on first launch; switch with the "English" / "日本語" button at the top right of the settings screen (from v0.3.1).
 
 ---
 

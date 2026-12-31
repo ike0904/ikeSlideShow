@@ -16,6 +16,8 @@ public sealed class SlideShowOptions
     public bool AutoRotateAi { get; set; }
     /// <summary>一時停止・ファイル名の表示を出す</summary>
     public bool ShowOsd { get; set; } = true;
+    /// <summary>一時停止中の表示（v0.3.1〜。英語表示のため差し替えられるように）</summary>
+    public string PauseText { get; set; } = "一時停止中 (スペースで再開)";
 
     public RotateMode RotateMode =>
         !AutoRotate ? RotateMode.None

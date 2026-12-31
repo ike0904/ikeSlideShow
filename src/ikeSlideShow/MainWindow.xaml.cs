@@ -16,11 +16,14 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
+        // 表示の言語は XAML を読む前に決める（初回は Windows の表示言語に合わせる）
+        _settings = AppSettings.Load();
+        L.SetLanguage(_settings.Language is "ja" or "en" ? _settings.Language : L.DefaultLanguage);
+
         InitializeComponent();
         var v = Assembly.GetExecutingAssembly().GetName().Version;
         Title = $"ikeSlideShow v{v?.Major}.{v?.Minor}.{v?.Build}";
 
-        _settings = AppSettings.Load();
         FolderBox.Text = _settings.Folder;
         SubfolderCheck.IsChecked = _settings.IncludeSubfolders;
         SetBoxValue(SecondsBox, true, Math.Clamp(_settings.DisplaySeconds, SecondsMin, SecondsMax));
@@ -44,12 +47,23 @@ public partial class MainWindow : Window
         _ = UpdateCountAsync();
     }
 
+    /// <summary>日本語 ⇔ English を切り替える。XAML の表示は DynamicResource で変わるので、コードで作った文字だけ作り直す</summary>
+    private void LangButton_Click(object sender, RoutedEventArgs e)
+    {
+        L.SetLanguage(L.Language == "ja" ? "en" : "ja");
+        _settings.Language = L.Language;
+        _settings.Save();
+        UpdateAiStatus();
+        RefreshMonitors();
+        CountText.Text = _countText();
+    }
+
     private bool _downloading;
 
     private void UpdateAiStatus()
     {
         if (!_downloading)
-            AiStatusText.Text = OrientationModel.IsAvailable ? "" : "※ オンにすると、初回のみ AIモデル（約80MB）の追加ダウンロードが発生します";
+            AiStatusText.Text = OrientationModel.IsAvailable ? "" : L.S("Str_AiNote");
         AiStatusText.Visibility = AiStatusText.Text == "" ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -69,10 +83,7 @@ public partial class MainWindow : Window
     private async void AutoRotateAiCheck_Checked(object sender, RoutedEventArgs e)
     {
         if (OrientationModel.IsAvailable || _downloading) return;
-        var answer = MessageBox.Show(this,
-            "AIモデル（約80MB）をダウンロードします。よろしいですか？\n（ダウンロードは初回のみです）",
-            "ikeSlideShow", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
-        if (answer != MessageBoxResult.Yes)
+        if (!ConfirmDialog.Show(this, L.S("Str_AiConfirm")))
         {
             AutoRotateAiCheck.IsChecked = false;
             return;
@@ -81,7 +92,7 @@ public partial class MainWindow : Window
         StartButton.IsEnabled = false;
         UpdateAiEnabled();
         AiStatusText.Visibility = Visibility.Visible;
-        var progress = new Progress<double>(p => AiStatusText.Text = $"AIモデルをダウンロード中... {p:P0}");
+        var progress = new Progress<double>(p => AiStatusText.Text = L.F("Str_AiDownloading", p));
         try
         {
             await OrientationModel.DownloadAsync(progress, CancellationToken.None);
@@ -90,7 +101,7 @@ public partial class MainWindow : Window
         {
             AppLog.Write("Failed to download orientation model: " + ex.Message);
             AutoRotateAiCheck.IsChecked = false;
-            MessageBox.Show(this, "AIモデルをダウンロードできませんでした。\nインターネットにつながっているか確認してください。", "ikeSlideShow");
+            MessageBox.Show(this, L.S("Str_AiDownloadFailed"), "ikeSlideShow");
         }
         finally
         {
@@ -101,7 +112,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private const string SameMonitorText = "設定画面と同じモニター";
+    private static string SameMonitorText => L.S("Str_MonitorSame");
 
     /// <summary>モニターの一覧を作り直す。1 台のときは選べないようにする（つなぎ直したときのため、開くたびに読む）</summary>
     private void RefreshMonitors()
@@ -146,7 +157,7 @@ public partial class MainWindow : Window
 
     private void Browse_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFolderDialog { Title = "写真・動画のフォルダを選択" };
+        var dialog = new OpenFolderDialog { Title = L.S("Str_SelectFolderTitle") };
         if (Directory.Exists(FolderBox.Text)) dialog.InitialDirectory = FolderBox.Text;
         if (dialog.ShowDialog(this) != true) return;
         FolderBox.Text = dialog.FolderName;
@@ -187,25 +198,36 @@ public partial class MainWindow : Window
         return await Task.Run(() => MediaScanner.Scan(folder, recursive));
     }
 
+    /// <summary>写真・動画の数の表示。言語を切り替えたときに作り直せるよう、文字ではなく作り方を持つ</summary>
+    private Func<string> _countText = () => "";
+
+    private void SetCountText(Func<string> text)
+    {
+        _countText = text;
+        CountText.Text = text();
+    }
+
     private async Task UpdateCountAsync()
     {
         int version = ++_scanVersion;
         if (!Directory.Exists(FolderBox.Text))
         {
-            CountText.Text = string.IsNullOrEmpty(FolderBox.Text) ? "フォルダを選択してください" : "フォルダが見つかりません";
+            string key = string.IsNullOrEmpty(FolderBox.Text) ? "Str_CountSelect" : "Str_CountNotFound";
+            SetCountText(() => L.S(key));
             return;
         }
-        CountText.Text = "検索中...";
+        SetCountText(() => L.S("Str_CountSearching"));
         try
         {
             var items = await ScanAsync();
             if (version != _scanVersion || items == null) return;
             int videos = items.Count(i => i.IsVideo);
-            CountText.Text = $"写真 {items.Count - videos} 枚 / 動画 {videos} 本";
+            int photos = items.Count - videos;
+            SetCountText(() => L.F("Str_Count", photos, videos));
         }
         catch (Exception ex)
         {
-            if (version == _scanVersion) CountText.Text = "フォルダを読み込めませんでした";
+            if (version == _scanVersion) SetCountText(() => L.S("Str_CountFailed"));
             AppLog.Write("Scan failed: " + ex.Message);
         }
     }
@@ -221,17 +243,17 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             AppLog.Write("Scan failed: " + ex.Message);
-            MessageBox.Show(this, "フォルダを読み込めませんでした。\n" + ex.Message, "ikeSlideShow");
+            MessageBox.Show(this, L.F("Str_ScanFailed", ex.Message), "ikeSlideShow");
             return;
         }
         if (items == null)
         {
-            MessageBox.Show(this, "写真・動画のフォルダを選択してください。", "ikeSlideShow");
+            MessageBox.Show(this, L.S("Str_NoFolder"), "ikeSlideShow");
             return;
         }
         if (items.Count == 0)
         {
-            MessageBox.Show(this, "このフォルダには対応する写真・動画がありません。\n(jpg / heic / png / mp4 / mov など)", "ikeSlideShow");
+            MessageBox.Show(this, L.S("Str_NoItems"), "ikeSlideShow");
             return;
         }
 
@@ -254,7 +276,7 @@ public partial class MainWindow : Window
     private const int DWMWA_TEXT_COLOR = 36;
 
     /// <summary>タイトルバーを白背景・黒文字にする（ikePon と同じ）</summary>
-    private static void SetLightTitleBar(Window window)
+    internal static void SetLightTitleBar(Window window)
     {
         try
         {

@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- 言語の切り替えボタン（押すと切り替わる先の言語を表示） -->
+    <sys:String x:Key="Str_LangButton">English</sys:String>
+
+    <!-- 設定画面 -->
+    <sys:String x:Key="Str_Folder">写真・動画のフォルダ</sys:String>
+    <sys:String x:Key="Str_Browse">参照...</sys:String>
+    <sys:String x:Key="Str_DropHint">フォルダ（または中のファイル）をこの画面にドラッグ＆ドロップしても選べます</sys:String>
+    <sys:String x:Key="Str_Subfolders">サブフォルダも含める</sys:String>
+    <sys:String x:Key="Str_Seconds">表示秒数</sys:String>
+    <sys:String x:Key="Str_SecondsUnit">秒（2〜60）</sys:String>
+    <sys:String x:Key="Str_Motion">動きの強さ</sys:String>
+    <sys:String x:Key="Str_MotionUnit">0〜10（0 = 動かさない）</sys:String>
+    <sys:String x:Key="Str_Order">順番</sys:String>
+    <sys:String x:Key="Str_OrderName">名前順</sys:String>
+    <sys:String x:Key="Str_OrderShuffle">シャッフル</sys:String>
+    <sys:String x:Key="Str_VideoLength">動画の長さ</sys:String>
+    <sys:String x:Key="Str_VideoFull">最後まで</sys:String>
+    <sys:String x:Key="Str_VideoSeconds">表示秒数だけ</sys:String>
+    <sys:String x:Key="Str_VideoSound">動画の音を再生</sys:String>
+    <sys:String x:Key="Str_Repeat">繰り返し</sys:String>
+    <sys:String x:Key="Str_RepeatDesc">最後まで再生したら最初に戻る</sys:String>
+    <sys:String x:Key="Str_Monitor">再生するモニター</sys:String>
+    <sys:String x:Key="Str_MonitorSame">設定画面と同じモニター</sys:String>
+    <sys:String x:Key="Str_MonitorName">ディスプレイ {0}</sys:String>
+    <sys:String x:Key="Str_MonitorMain">ディスプレイ {0}（メイン）</sys:String>
+    <sys:String x:Key="Str_AutoRotate">自動回転</sys:String>
+    <sys:String x:Key="Str_AutoRotateDesc">横倒しの写真を自動回転（顔・文字の向きで判定）</sys:String>
+    <sys:String x:Key="Str_Ai">AIモデルでも判定</sys:String>
+    <sys:String x:Key="Str_AiDesc">試験的</sys:String>
+    <sys:String x:Key="Str_KeyHelp">再生中: スペース = 一時停止 / ← → = 前後 / Esc = 終了</sys:String>
+    <sys:String x:Key="Str_Start">スライドショー開始 (Enter)</sys:String>
+    <sys:String x:Key="Str_SelectFolderTitle">写真・動画のフォルダを選択</sys:String>
+
+    <!-- 写真・動画の数 -->
+    <sys:String x:Key="Str_CountSelect">フォルダを選択してください</sys:String>
+    <sys:String x:Key="Str_CountNotFound">フォルダが見つかりません</sys:String>
+    <sys:String x:Key="Str_CountSearching">検索中...</sys:String>
+    <sys:String x:Key="Str_Count">写真 {0} 枚 / 動画 {1} 本</sys:String>
+    <sys:String x:Key="Str_CountFailed">フォルダを読み込めませんでした</sys:String>
+
+    <!-- AI モデル（追加ダウンロード） -->
+    <sys:String x:Key="Str_AiNote">※ オンにすると、初回のみ AIモデル（約80MB）の追加ダウンロードが発生します</sys:String>
+    <sys:String x:Key="Str_AiConfirm" xml:space="preserve">AIモデル（約80MB）をダウンロードします。よろしいですか？&#10;（ダウンロードは初回のみです）</sys:String>
+    <sys:String x:Key="Str_AiDownloading">AIモデルをダウンロード中... {0:P0}</sys:String>
+    <sys:String x:Key="Str_AiDownloadFailed" xml:space="preserve">AIモデルをダウンロードできませんでした。&#10;インターネットにつながっているか確認してください。</sys:String>
+    <sys:String x:Key="Str_Yes">はい</sys:String>
+    <sys:String x:Key="Str_No">いいえ</sys:String>
+
+    <!-- メッセージ -->
+    <sys:String x:Key="Str_ScanFailed" xml:space="preserve">フォルダを読み込めませんでした。&#10;{0}</sys:String>
+    <sys:String x:Key="Str_NoFolder">写真・動画のフォルダを選択してください。</sys:String>
+    <sys:String x:Key="Str_NoItems" xml:space="preserve">このフォルダには対応する写真・動画がありません。&#10;(jpg / heic / png / mp4 / mov など)</sys:String>
+    <sys:String x:Key="Str_UnexpectedError" xml:space="preserve">予期しないエラーが発生しました。&#10;&#10;{0}</sys:String>
+
+    <!-- 再生中 -->
+    <sys:String x:Key="Str_Paused">一時停止中 (スペースで再開)</sys:String>
+
+</ResourceDictionary>

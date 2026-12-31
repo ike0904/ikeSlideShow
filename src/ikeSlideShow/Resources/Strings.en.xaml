@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Language button (shows the language it switches to) -->
+    <sys:String x:Key="Str_LangButton">日本語</sys:String>
+
+    <!-- Settings screen -->
+    <sys:String x:Key="Str_Folder">Photo &amp; video folder</sys:String>
+    <sys:String x:Key="Str_Browse">Browse...</sys:String>
+    <sys:String x:Key="Str_DropHint">You can also drag and drop a folder (or a file in it) onto this window</sys:String>
+    <sys:String x:Key="Str_Subfolders">Include subfolders</sys:String>
+    <sys:String x:Key="Str_Seconds">Display time</sys:String>
+    <sys:String x:Key="Str_SecondsUnit">sec (2–60)</sys:String>
+    <sys:String x:Key="Str_Motion">Motion</sys:String>
+    <sys:String x:Key="Str_MotionUnit">0–10 (0 = no motion)</sys:String>
+    <sys:String x:Key="Str_Order">Order</sys:String>
+    <sys:String x:Key="Str_OrderName">By name</sys:String>
+    <sys:String x:Key="Str_OrderShuffle">Shuffle</sys:String>
+    <sys:String x:Key="Str_VideoLength">Video length</sys:String>
+    <sys:String x:Key="Str_VideoFull">Full length</sys:String>
+    <sys:String x:Key="Str_VideoSeconds">Display time only</sys:String>
+    <sys:String x:Key="Str_VideoSound">Play video sound</sys:String>
+    <sys:String x:Key="Str_Repeat">Repeat</sys:String>
+    <sys:String x:Key="Str_RepeatDesc">Start over after the last item</sys:String>
+    <sys:String x:Key="Str_Monitor">Monitor</sys:String>
+    <sys:String x:Key="Str_MonitorSame">Same monitor as this window</sys:String>
+    <sys:String x:Key="Str_MonitorName">Display {0}</sys:String>
+    <sys:String x:Key="Str_MonitorMain">Display {0} (Main)</sys:String>
+    <sys:String x:Key="Str_AutoRotate">Auto-rotate</sys:String>
+    <sys:String x:Key="Str_AutoRotateDesc">Fix sideways photos (by faces and text)</sys:String>
+    <sys:String x:Key="Str_Ai">Also use AI model</sys:String>
+    <sys:String x:Key="Str_AiDesc">Experimental</sys:String>
+    <sys:String x:Key="Str_KeyHelp">Space = pause / ← → = prev / next / Esc = stop</sys:String>
+    <sys:String x:Key="Str_Start">Start slideshow (Enter)</sys:String>
+    <sys:String x:Key="Str_SelectFolderTitle">Select the photo &amp; video folder</sys:String>
+
+    <!-- Photo / video count -->
+    <sys:String x:Key="Str_CountSelect">Please select a folder</sys:String>
+    <sys:String x:Key="Str_CountNotFound">Folder not found</sys:String>
+    <sys:String x:Key="Str_CountSearching">Searching...</sys:String>
+    <sys:String x:Key="Str_Count">Photos: {0} / Videos: {1}</sys:String>
+    <sys:String x:Key="Str_CountFailed">Could not read the folder</sys:String>
+
+    <!-- AI model (additional download) -->
+    <sys:String x:Key="Str_AiNote">* Turning this on downloads the AI model (about 80 MB) the first time</sys:String>
+    <sys:String x:Key="Str_AiConfirm" xml:space="preserve">The AI model (about 80 MB) will be downloaded. Continue?&#10;(This is needed only the first time.)</sys:String>
+    <sys:String x:Key="Str_AiDownloading">Downloading the AI model... {0:P0}</sys:String>
+    <sys:String x:Key="Str_AiDownloadFailed" xml:space="preserve">Could not download the AI model.&#10;Please check your internet connection.</sys:String>
+    <sys:String x:Key="Str_Yes">Yes</sys:String>
+    <sys:String x:Key="Str_No">No</sys:String>
+
+    <!-- Messages -->
+    <sys:String x:Key="Str_ScanFailed" xml:space="preserve">Could not read the folder.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_NoFolder">Please select the photo &amp; video folder.</sys:String>
+    <sys:String x:Key="Str_NoItems" xml:space="preserve">This folder has no supported photos or videos.&#10;(jpg / heic / png / mp4 / mov, etc.)</sys:String>
+    <sys:String x:Key="Str_UnexpectedError" xml:space="preserve">An unexpected error occurred.&#10;&#10;{0}</sys:String>
+
+    <!-- During playback -->
+    <sys:String x:Key="Str_Paused">Paused (press Space to resume)</sys:String>
+
+</ResourceDictionary>

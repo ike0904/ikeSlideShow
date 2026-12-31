@@ -5,7 +5,7 @@ namespace IkeSlideShow;
 /// <summary>つながっているモニター 1 台分。DeviceName は \\.\DISPLAY2 のような名前（設定に保存する）</summary>
 public sealed record MonitorEntry(string DeviceName, int Number, bool IsPrimary, int Left, int Top, int Width, int Height)
 {
-    public override string ToString() => IsPrimary ? $"ディスプレイ {Number}（メイン）" : $"ディスプレイ {Number}";
+    public override string ToString() => L.F(IsPrimary ? "Str_MonitorMain" : "Str_MonitorName", Number);
 }
 
 /// <summary>モニターの一覧（v0.2.7〜。再生するモニターを選ぶため）</summary>
