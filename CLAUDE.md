@@ -12,10 +12,10 @@
 
 ## 作業記録 (v0.4.0 / 2026-12-31)
 
-### BOOTH に登録（下書き）（プロンプト直接指示）
+### BOOTH に登録・公開（プロンプト直接指示）
 - 「それでOK」→ https://ike0904.booth.pm/items/9590545 をダウンロード商品で作成。カテゴリ: ソフトウェア、価格 0 円、タグ 10 個、本文は booth_ja.txt、代理購入サービスは「許可しない」（ダウンロード商品は対象外）
 - 画像 6 枚（screenshot_inuse_ja → play_landscape → play_portrait → play_crossfade → play_bike → settings_ja）。作品ファイル ikeSlideShow040.zip（10MB 未満なのでこちらから上げた）
-- 「下書きで保存する」まで。「公開で保存する」は利用者が押す
+- こちらは「下書きで保存する」まで。「公開で保存する」は利用者が押した。公開ページで本文・画像・タグ・作品ファイル（ikeSlideShow040.zip、¥0）を確認（公開日時 2026-12-31 20:08）
 
 ### itch.io に登録・公開（プロンプト直接指示）
 - 「このままでいい まずはitchから」→ https://ike0904.itch.io/ikeslideshow を作成（Tools、No payments、タグ 10 個、AI disclosure: Code、Custom noun: app、Comments）。まだ Draft
@@ -33,4 +33,3 @@
 - **マニュアル更新**（日英）: v0.4.0 に。言語の切り替えを特徴・設定項目に追記。設定画面の画像を撮り直し（英語は settings_en.png、gen_pdf.py が差し替え）。英語の設定項目の表を英語画面の表示に書き直し（日本語ラベルの併記をやめた）。画像を 54mm にして、日英とも設定項目が 1 ページに収まるように。更新履歴に v0.4.0
 - **Release publish**: release/ikeSlideShow040（exe・PDF、pdb は削除）と release/ikeSlideShow040.zip。README のダウンロードリンクを v0.4.0 に
 - タグ v0.4.0
-- 未: BOOTH・itch.io への登録（利用者の確認後に行う）
