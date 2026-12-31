@@ -1,0 +1,98 @@
+■ Page URL
+(fill in after publishing)
+
+■ Profile URL (my itch.io home page)
+https://ike0904.itch.io
+
+■ Title
+ikeSlideShow - Photo & Video Slideshow
+
+■ Short description (tagline)
+Pick a folder and press Start. A beautiful full-screen slideshow with slow pan and zoom. Free for Windows.
+
+■ Project settings（itch.io の各欄）
+Kind of project : Downloadable
+Classification  : Tools
+Release status  : Released
+Pricing         : No payments（寄付を受けるなら $0 or donate）
+Uploads         : ikeSlideShow040.zip（Windows にチェック）
+Custom noun     : app
+Genre           : （出なければ空欄でよい）
+Community       : Comments
+Visibility      : まず Draft → 確認してから Public
+AI disclosure   : Yes → Code（画像などは作者が判断）
+
+■ Images / Video
+Cover image     : 再生中の画面（630×500 推奨。docs/store/cover_en.png）
+Screenshots     : screenshot_inuse_en.png → play_landscape.png → play_portrait.png → play_crossfade.png → play_bike.png → settings_en.png（すべて docs/store/）
+
+■ Tags
+slideshow, photos, video, photo-frame, ken-burns, memories, display, windows, free, tool
+
+■ Description
+------------------------------------------------------------
+ikeSlideShow is a Windows app that plays the photos and videos in a folder
+as a full-screen slideshow.
+
+Photos slowly zoom and pan, and fade smoothly into the next one.
+Just pick a folder and press "Start Slideshow". No editing needed.
+
+Show family photos on your TV, or play them at a wedding,
+a reunion, or on a shop display.
+
+
+[What It Does]
+
+- Photos slowly zoom and pan, with smooth crossfades.
+- Portrait photos and vertical videos are shown in full, never cropped.
+- Sideways photos are straightened automatically.
+- Plays videos too (with or without sound).
+- Supports phone photos, such as iPhone HEIC.
+- Add photos to the folder while it plays, and they appear in the next loop.
+- With two monitors, choose which one to play on.
+- English and Japanese UI.
+
+
+[How to Use]
+
+1. Extract the zip anywhere you like. No installation needed.
+2. Run ikeSlideShow.exe.
+3. Choose a folder of photos and press "Start Slideshow".
+
+While playing: Space = pause, Left / Right = previous / next, Esc = stop.
+See the included manual (PDF) for details.
+
+* On first launch, Windows may show "Windows protected your PC".
+  Click "More info" -> "Run anyway" to start the app.
+
+
+[Requirements]
+
+- Windows 10 (version 2004 or later) / 11
+- .NET 10 Desktop Runtime
+  (if it is not installed, you will be asked to install it on first launch)
+
+
+[Contents]
+
+ikeSlideShow040.zip
+  - ikeSlideShow.exe (the app)
+  - ikeSlideShow_manual.pdf (manual, Japanese / English)
+
+
+[Price]
+
+Free.
+
+
+[Notes]
+
+- The author is not responsible for any damage caused by using this software.
+- The experimental AI orientation model (downloaded only when you turn it on) is
+  DuarteBarbosa/deep-image-orientation-detection (MIT License).
+
+
+[Update History]
+
+v0.4.0 (2026-12-31) First public release
+------------------------------------------------------------

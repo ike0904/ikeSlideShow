@@ -2,7 +2,7 @@
 <p style="font-size: 26pt; font-weight: bold; color: #1a1a2e; margin: 0 0 6px;">ikeSlideShow</p>
 <p style="font-size: 14pt; color: #555; margin: 0 0 24px;">イケスライドショー</p>
 <p style="font-size: 13pt; color: #333; margin: 0 0 16px;">ユーザーマニュアル / User Manual</p>
-<p style="font-size: 11pt; color: #888; margin: 0 0 50px;">v0.3.0</p>
+<p style="font-size: 11pt; color: #888; margin: 0 0 50px;">v0.4.0</p>
 <hr style="width: 50%; border: none; border-top: 1px solid #ccc; margin: 0 auto 24px;">
 <p style="font-size: 9.5pt; color: #666; margin: 0 0 6px;">日本語マニュアルは次のページから始まります。</p>
 <p style="font-size: 9.5pt; color: #666; margin: 0;">English manual starts on the second half of this document.</p>
@@ -10,7 +10,7 @@
 
 # ikeSlideShow ユーザーマニュアル
 
-(対象バージョン: v0.3.0)
+(対象バージョン: v0.4.0)
 
 ## 1. 特徴
 
@@ -21,6 +21,7 @@
 * **スマホの写真・動画に対応**: iPhone の HEIC、縦動画・逆さま動画の向きも正しく表示します。
 * **横倒しの写真を自動で直す**: 顔の向き・文字の向きから、横倒しの写真を見つけて正しい向きにします。試験的に AI モデルでの判定も使えます。
 * **2 画面にも対応**: テレビなど、再生するモニターを選べます。
+* **日本語 / 英語**: 設定画面の右上のボタンで、表示の言語を切り替えられます。
 * **インストール不要**: exe をダブルクリックするだけで起動します。
 
 <div style="page-break-before: always;"></div>
@@ -54,10 +55,11 @@ HEIC・AVIF・DNG や、iPhone の動画（HEVC）を再生するには、Micros
 
 ## 3. 設定画面
 
-<img src="pic/settings.png" style="width: 62mm;">
+<img src="pic/settings.png" style="width: 54mm;">
 
 | 項目 | 説明 |
 | :---------------------- | :------------------------------------------------ |
+| **English / 日本語** | 表示の言語を切り替えます（右上のボタン）。初めて起動したときは Windows の表示言語に合わせます |
 | **写真・動画のフォルダ** | 再生するフォルダ。「参照...」で選ぶか、フォルダを画面にドラッグ＆ドロップします（ファイルを落とすと、そのファイルのあるフォルダになります） |
 | **サブフォルダも含める** | フォルダの中のフォルダの写真・動画も再生します |
 | **表示秒数** | 写真 1 枚を表示する秒数（2〜60 秒） |
@@ -133,7 +135,7 @@ HEIC・AVIF・DNG や、iPhone の動画（HEVC）を再生するには、Micros
 
 ---
 
-**ikeSlideShow v0.3.0**
+**ikeSlideShow v0.4.0**
 *Created by Ike-san*
 
 <div style="page-break-before: always;"></div>
@@ -144,7 +146,8 @@ HEIC・AVIF・DNG や、iPhone の動画（HEVC）を再生するには、Micros
 <colgroup><col style="width: 16%;"><col style="width: 18%;"><col style="width: 66%;"></colgroup>
 <thead><tr><th>バージョン</th><th>日付</th><th>内容</th></tr></thead>
 <tbody><tr><td><strong>v0.2.0</strong></td><td>2026/12/30</td><td>初回リリース</td></tr>
-<tr><td><strong>v0.3.0</strong></td><td>2026/12/31</td><td>設定画面のデザインを変更（ダーク表示・数値の入力欄）<br>表示秒数を 2〜60 秒に（以前は 2〜30 秒）<br>再生するモニターを選べるように<br>名前順で、サブフォルダの写真をフォルダごとにまとめて並べるように<br>再生中にフォルダへ追加した写真・動画を、次の周から再生するように<br>AI モデルのダウンロード前に確認を出すように</td></tr></tbody>
+<tr><td><strong>v0.3.0</strong></td><td>2026/12/31</td><td>設定画面のデザインを変更（ダーク表示・数値の入力欄）<br>表示秒数を 2〜60 秒に（以前は 2〜30 秒）<br>再生するモニターを選べるように<br>名前順で、サブフォルダの写真をフォルダごとにまとめて並べるように<br>再生中にフォルダへ追加した写真・動画を、次の周から再生するように<br>AI モデルのダウンロード前に確認を出すように</td></tr>
+<tr><td><strong>v0.4.0</strong></td><td>2026/12/31</td><td>英語表示に対応（設定画面の右上のボタンで切り替え。初めて起動したときは Windows の表示言語に合わせる）<br>AI モデルのダウンロードの確認画面を、設定画面と同じデザインに</td></tr></tbody>
 </table>
 
 <div style="page-break-before: always;"></div>
@@ -152,7 +155,7 @@ HEIC・AVIF・DNG や、iPhone の動画（HEVC）を再生するには、Micros
 <!-- EN_START -->
 # ikeSlideShow User Manual
 
-(Target version: v0.3.0)
+(Target version: v0.4.0)
 
 ## 1. Features
 
@@ -163,6 +166,7 @@ ikeSlideShow plays the photos and videos in a folder as a full-screen slideshow 
 * **Smartphone photos and videos**: iPhone HEIC photos are supported, and vertical or upside-down phone videos are shown in the correct orientation.
 * **Fixes sideways photos automatically**: Sideways photos are detected from the direction of faces and text and shown upright. An AI model can also be used (experimental).
 * **Multiple monitors**: You can choose which monitor (a TV, for example) to play on.
+* **English / Japanese**: Switch the display language with the button at the top right of the settings screen.
 * **No installation**: Just double-click the exe.
 
 <div style="page-break-before: always;"></div>
@@ -196,25 +200,24 @@ No installation is required.
 
 ## 3. Settings Screen
 
-<img src="pic/settings.png" style="width: 62mm;">
+<img src="pic/settings.png" style="width: 54mm;">
 
-The settings screen is in Japanese. Each item, from top to bottom:
-
-| Item (Japanese label) | Description |
+| Item | Description |
 | :------------------------ | :---------------------------------------------- |
-| **Folder** (写真・動画のフォルダ) | The folder to play. Click "参照..." (Browse) or drag and drop a folder onto the screen (dropping a file selects its folder) |
-| **Include subfolders** (サブフォルダも含める) | Also plays photos and videos in subfolders |
-| **Display seconds** (表示秒数) | How long each photo is shown (2–60 seconds) |
-| **Motion strength** (動きの強さ) | How much the photos zoom and pan (0 = no motion, up to 10) |
-| **Order** (順番) | Name order (名前順) / Shuffle (シャッフル). Name order plays the photos and videos in the folder first, then each subfolder one by one in name order (names are sorted the same way as File Explorer) |
-| **Video length** (動画の長さ) | Full length (最後まで) / Display seconds only (表示秒数だけ). Videos shorter than the display seconds pause on the last frame until the display seconds have passed |
-| **Play video sound** (動画の音を再生) | Plays the sound of videos |
-| **Repeat** (繰り返し) | Starts again from the beginning after the last item |
-| **Monitor** (再生するモニター) | Same monitor as the settings screen (設定画面と同じモニター) / Display 1, 2 ... When only one monitor is connected, this cannot be changed (shown dimmed) |
-| **Auto-rotate** (自動回転) | Shows sideways photos upright automatically (see "5. About Auto-Rotation") |
-| **Also use the AI model (experimental)** (AIモデルでも判定) | Also uses an AI model for auto-rotation. The first time you turn it on, you are asked for confirmation; choose "Yes" (はい) to download the model (about 80 MB). If you choose "No" (いいえ), it stays off. Not available while auto-rotate is off |
+| **日本語 / English** | Switches the display language (button at the top right). On first launch, the app follows the Windows display language |
+| **Photo & video folder** | The folder to play. Click "Browse..." or drag and drop a folder onto the window (dropping a file selects its folder) |
+| **Include subfolders** | Also plays photos and videos in subfolders |
+| **Display time** | How long each photo is shown (2–60 seconds) |
+| **Motion** | How much the photos zoom and pan (0 = no motion, up to 10) |
+| **Order** | By name / Shuffle. By name plays the photos and videos in the folder first, then each subfolder one by one in name order (names are sorted the same way as File Explorer) |
+| **Video length** | Full length / Display time only. Videos shorter than the display time pause on the last frame until the display time has passed |
+| **Play video sound** | Plays the sound of videos |
+| **Repeat** | Starts again from the beginning after the last item |
+| **Monitor** | Same monitor as this window / Display 1, 2 ... When only one monitor is connected, this cannot be changed (shown dimmed) |
+| **Auto-rotate** | Shows sideways photos upright automatically (see "5. About Auto-Rotation") |
+| **Also use AI model (Experimental)** | Also uses an AI model for auto-rotation. The first time you turn it on, you are asked for confirmation; choose "Yes" to download the model (about 80 MB). If you choose "No", it stays off. Not available while auto-rotate is off |
 
-Besides typing a number, you can change the display seconds and motion strength by dragging the box up or down or with the mouse wheel (hold Shift to change the display seconds in steps of 5).
+Besides typing a number, you can change the display time and motion by dragging the box up or down or with the mouse wheel (hold Shift to change the display time in steps of 5).
 
 Settings are saved automatically and used the next time you start the app.
 
@@ -224,11 +227,11 @@ Settings are saved automatically and used the next time you start the app.
 
 ### Step 1: Choose a folder
 
-Click "参照..." (Browse), or drag a folder from File Explorer onto the settings screen. The number of photos and videos found is shown below the folder.
+Click "Browse...", or drag a folder from File Explorer onto the settings screen. The number of photos and videos found is shown below the folder.
 
 ### Step 2: Start the slideshow
 
-Click the "スライドショー開始" (Start slideshow) button or press **Enter**. The slideshow starts in full screen.
+Click the "Start slideshow (Enter)" button or press **Enter**. The slideshow starts in full screen.
 
 ### Step 3: Controls during playback
 
@@ -277,7 +280,7 @@ I made this app to enjoy family photos on the TV. Relax and share memories while
 
 ---
 
-**ikeSlideShow v0.3.0**
+**ikeSlideShow v0.4.0**
 *Created by Ike-san*
 
 <div style="page-break-before: always;"></div>
@@ -288,5 +291,6 @@ I made this app to enjoy family photos on the TV. Relax and share memories while
 <colgroup><col style="width: 16%;"><col style="width: 18%;"><col style="width: 66%;"></colgroup>
 <thead><tr><th>Version</th><th>Date</th><th>Changes</th></tr></thead>
 <tbody><tr><td><strong>v0.2.0</strong></td><td>2026/12/30</td><td>Initial release</td></tr>
-<tr><td><strong>v0.3.0</strong></td><td>2026/12/31</td><td>New settings screen design (dark theme; number boxes for display seconds and motion strength)<br>Display seconds can now be set from 2 to 60 seconds (previously 2 to 30)<br>You can choose the monitor to play on<br>In name order, photos in subfolders are grouped by folder<br>Photos and videos added to the folder during playback are played from the next round<br>Asks for confirmation before downloading the AI model</td></tr></tbody>
+<tr><td><strong>v0.3.0</strong></td><td>2026/12/31</td><td>New settings screen design (dark theme; number boxes for display seconds and motion strength)<br>Display seconds can now be set from 2 to 60 seconds (previously 2 to 30)<br>You can choose the monitor to play on<br>In name order, photos in subfolders are grouped by folder<br>Photos and videos added to the folder during playback are played from the next round<br>Asks for confirmation before downloading the AI model</td></tr>
+<tr><td><strong>v0.4.0</strong></td><td>2026/12/31</td><td>English UI (switch with the button at the top right of the settings screen; on first launch, the app follows the Windows display language)<br>The AI model download confirmation now uses the same design as the settings screen</td></tr></tbody>
 </table>

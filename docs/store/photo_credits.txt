@@ -1,0 +1,19 @@
+スクリーンショットに写っている写真（撮影用に C:\Users\Public\Pictures に一時的に置いて再生。撮影後に削除）
+すべて Unsplash の写真（Unsplash License: 商用利用可・クレジット不要）。Picsum Photos (picsum.photos) 経由で取得
+人物の顔が写っている写真は使っていない
+
+id  49  Margaret Barley        https://unsplash.com/photos/Qo51KwK1dKg
+id  28  Jerry Adney            https://unsplash.com/photos/_WiFMBRT7Aw
+id  62  Daniel Genser          https://unsplash.com/photos/PzPbh-faPgU
+id  54  Nicholas Swanson       https://unsplash.com/photos/d19by2PLaPc
+id  76  Alexander Shustov      https://unsplash.com/photos/OxzhYtL-00Y
+id  82  Rula Sibai             https://unsplash.com/photos/-vq7mi4oF0s
+id  74  Isaak Dury             https://unsplash.com/photos/YhZbnxqtooM
+id  17  Paul Jarvis            https://unsplash.com/photos/Ven2CV8IJ5A
+id  12  Paul Jarvis            https://unsplash.com/photos/I_9ILwtsl_k
+id  46  Jeffrey Kam            https://unsplash.com/photos/Nzw3HHsNHYU
+id  16  Paul Jarvis            https://unsplash.com/photos/gkT4FfgHO5o
+id  10  Paul Jarvis            https://unsplash.com/photos/6J--NXulQCs
+id  35  Shane Colella          https://unsplash.com/photos/znM0ujn2RUA
+
+使っている画像: play_landscape・screenshot_inuse・cover = id 49 / play_portrait = id 35 / play_crossfade = id 74 → 28 / play_bike = id 76
