@@ -1,5 +1,5 @@
 ■ Page URL
-(fill in after publishing)
+https://ike0904.itch.io/ikeslideshow
 
 ■ Profile URL (my itch.io home page)
 https://ike0904.itch.io
@@ -15,7 +15,7 @@ Kind of project : Downloadable
 Classification  : Tools
 Release status  : Released
 Pricing         : No payments（寄付を受けるなら $0 or donate）
-Uploads         : ikeSlideShow040.zip（Windows にチェック）
+Uploads         : butler で push（ike0904/ikeslideshow:windows）
 Custom noun     : app
 Genre           : （出なければ空欄でよい）
 Community       : Comments
@@ -24,7 +24,7 @@ AI disclosure   : Yes → Code（画像などは作者が判断）
 
 ■ Images / Video
 Cover image     : 再生中の画面（630×500 推奨。docs/store/cover_en.png）
-Screenshots     : screenshot_inuse_en.png → play_landscape.png → play_portrait.png → play_crossfade.png → play_bike.png → settings_en.png（すべて docs/store/）
+Screenshots     : screenshot_inuse_en.png → play_landscape.png → play_portrait.png → play_crossfade.jpg → play_bike.jpg → settings_en.png（すべて docs/store/）
 
 ■ Tags
 slideshow, photos, video, photo-frame, ken-burns, memories, display, windows, free, tool

@@ -12,11 +12,17 @@
 
 ## 作業記録 (v0.4.0 / 2026-12-31)
 
+### itch.io に登録（Draft）（プロンプト直接指示）
+- 「このままでいい まずはitchから」→ https://ike0904.itch.io/ikeslideshow を作成（Tools、No payments、タグ 10 個、AI disclosure: Code、Custom noun: app、Comments）。まだ Draft
+- カバー cover_en.png、スクショ 6 枚（screenshot_inuse_en → play_landscape → play_portrait → play_crossfade → play_bike → settings_en）。itch.io は 1 枚の大きさに上限があり、PNG で 3MB を超える play_crossfade・play_bike は JPG（品質 92）にした
+- zip は butler で push（ike0904/ikeslideshow:windows、--userversion 0.4.0）。処理完了を確認
+- 未: Public への切り替え（利用者の確認後）、BOOTH
+
 ### v0.4.0 リリース・BOOTH / itch.io の材料づくり（プロンプト直接指示）
 - 「BOOTHとitch.ioにアップしたい。まずはスクショや説明文などの材料をそろえて。広く使ってほしいので説明もシンプルに」「0.4を作ってからアップして。0.2も0.3もアップしていないのでこれが初回リリースで良い」。公開版のため v0.3.x の作業記録を消去（内容は git 履歴に残っている）
 - **ストアの材料**（docs/store/）
   - booth_ja.txt / itch_en.txt: 商品名・一言説明・タグ・本文（できること・使い方・動作環境・内容物・注意・更新履歴）。誰でも分かるよう短く。ストアの更新履歴は v0.4.0「初回公開」のみ
-  - 画像: screenshot_inuse_ja/en.png（再生中の画面に設定画面を重ねた 1 枚）、play_landscape / play_portrait（縦長写真＝背景ぼかし）/ play_crossfade（切り替え中）/ play_bike.png、settings_ja/en.png、cover_en.png（itch.io のカバー 630×500）
+  - 画像: screenshot_inuse_ja/en.png（再生中の画面に設定画面を重ねた 1 枚）、play_landscape / play_portrait（縦長写真＝背景ぼかし）/ play_crossfade（切り替え中）/ play_bike.jpg、settings_ja/en.png、cover_en.png（itch.io のカバー 630×500）
   - 写真はフリー素材（Unsplash の写真を Picsum 経由で取得、人物の顔なし）。出典は photo_credits.txt。撮影用に「パブリックのピクチャ」に置き、撮影後に削除。利用者の設定は退避して元に戻した
   - 撮影はセカンドディスプレイ（DISPLAY1）で再生して画面を取り込み
 - **マニュアル更新**（日英）: v0.4.0 に。言語の切り替えを特徴・設定項目に追記。設定画面の画像を撮り直し（英語は settings_en.png、gen_pdf.py が差し替え）。英語の設定項目の表を英語画面の表示に書き直し（日本語ラベルの併記をやめた）。画像を 54mm にして、日英とも設定項目が 1 ページに収まるように。更新履歴に v0.4.0

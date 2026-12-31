@@ -9,7 +9,7 @@ ikeSlideShow（イケスライドショー）｜写真・動画のスライド�
 
 ■ 画像（この順に登録。1 枚目が一覧のサムネイル）
 screenshot_inuse_ja.png（設定画面と再生中の画面）
-play_landscape.png / play_portrait.png（縦長写真は背景をぼかして全体を表示）/ play_crossfade.png（切り替え中）/ play_bike.png
+play_landscape.png / play_portrait.png（縦長写真は背景をぼかして全体を表示）/ play_crossfade.jpg（切り替え中）/ play_bike.jpg
 settings_ja.png
 
 ■ タグ
