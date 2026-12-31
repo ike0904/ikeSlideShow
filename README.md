@@ -6,7 +6,7 @@ English summary is at the bottom.
 
 ## ダウンロード
 
-[ikeSlideShow020.zip をダウンロード](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow020.zip)（v0.2.0、`release/` フォルダ）。zip にはマニュアル（`ikeSlideShow_manual.pdf`、日本語・英語）も入っています
+[ikeSlideShow030.zip をダウンロード](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow030.zip)（v0.3.0、`release/` フォルダ）。zip にはマニュアル（`ikeSlideShow_manual.pdf`、日本語・英語）も入っています
 
 インストール不要です。zip を展開し、中の `ikeSlideShow.exe` をダブルクリックすると起動します。
 
@@ -78,10 +78,10 @@ dotnet build ikeSlideShow.sln
 
 動作確認用の `dist/ikeSlideShow.exe` が作られます（ikePon と同じ。DLL も同じフォルダに並びます。`dist/` は git では管理しません）。
 
-配布用は Release で publish します。単一ファイルの exe になるのは publish のときだけです。`release/ikeSlideShow{バージョン}/`（例: v0.2.0 → `ikeSlideShow020`）に出して、フォルダごと zip にします（リリース版は `release/` で管理します）。
+配布用は Release で publish します。単一ファイルの exe になるのは publish のときだけです。`release/ikeSlideShow{バージョン}/`（例: v0.3.0 → `ikeSlideShow030`）に出して、フォルダごと zip にします（リリース版は `release/` で管理します）。
 
 ```
-dotnet publish src/ikeSlideShow -c Release -o release/ikeSlideShow020
+dotnet publish src/ikeSlideShow -c Release -o release/ikeSlideShow030
 ```
 
 ---
@@ -90,7 +90,7 @@ dotnet publish src/ikeSlideShow -c Release -o release/ikeSlideShow020
 
 ikeSlideShow is a Windows app that plays the photos and videos in a folder as a full-screen slideshow with a slow pan-and-zoom (Ken Burns) effect.
 
-- **Download**: [ikeSlideShow020.zip](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow020.zip) (v0.2.0) — no installation needed; unzip and run `ikeSlideShow.exe`. The zip includes the manual (`ikeSlideShow_manual.pdf`, Japanese and English)
+- **Download**: [ikeSlideShow030.zip](https://github.com/ike0904/ikeSlideShow/raw/main/release/ikeSlideShow030.zip) (v0.3.0) — no installation needed; unzip and run `ikeSlideShow.exe`. The zip includes the manual (`ikeSlideShow_manual.pdf`, Japanese and English)
 - **Requirements**: Windows 10 (2004 or later) / Windows 11, [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **Features**: Ken Burns motion, crossfade, blurred background for portrait photos and vertical videos, EXIF orientation, optional AI auto-rotation of sideways photos (Windows built-in face detection, and OCR for text-only photos, plus an experimental AI orientation model that is downloaded on first use), video playback (full length or display seconds, optional sound, correct orientation for rotated phone videos)
 - **Controls**: Enter on the settings screen = start slideshow; Space = pause/resume, ← / → = previous/next, Esc = exit

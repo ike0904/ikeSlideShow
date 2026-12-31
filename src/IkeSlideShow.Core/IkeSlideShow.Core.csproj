@@ -9,7 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>IkeSlideShow</RootNamespace>
     <AssemblyName>IkeSlideShow.Core</AssemblyName>
-    <Version>0.2.8</Version>
+    <Version>0.3.0</Version>
     <Product>ikeSlideShow</Product>
     <SatelliteResourceLanguages>ja</SatelliteResourceLanguages>
   </PropertyGroup>

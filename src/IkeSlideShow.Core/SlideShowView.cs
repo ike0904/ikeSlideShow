@@ -200,11 +200,7 @@ public sealed class SlideShowView : Grid
             try
             {
                 var fresh = Rescan();
-                if (fresh.Count > 0)
-                {
-                    if (fresh.Count != _items.Count) AppLog.Write($"Slideshow items changed: {_items.Count} -> {fresh.Count}");
-                    _items = fresh;
-                }
+                if (fresh.Count > 0) _items = fresh;
             }
             catch (Exception ex)
             {

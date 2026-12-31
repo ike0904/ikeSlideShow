@@ -1,6 +1,6 @@
 <div style="page-break-after: always; text-align: center; padding-top: 55mm;">
 <p style="font-size: 26pt; font-weight: bold; color: #1a1a2e; margin: 0 0 6px;">ikeSlideShow</p>
-<p style="font-size: 14pt; color: #555; margin: 0 0 24px;">いけスライドショー</p>
+<p style="font-size: 14pt; color: #555; margin: 0 0 24px;">イケスライドショー</p>
 <p style="font-size: 13pt; color: #333; margin: 0 0 16px;">ユーザーマニュアル / User Manual</p>
 <p style="font-size: 11pt; color: #888; margin: 0 0 50px;">v0.2.0</p>
 <hr style="width: 50%; border: none; border-top: 1px solid #ccc; margin: 0 auto 24px;">
