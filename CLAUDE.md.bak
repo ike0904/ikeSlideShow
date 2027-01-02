@@ -12,6 +12,12 @@
 
 ## 作業記録 (v0.4.0 / 2026-12-31)
 
+### YouTube 用の紹介動画: 手直し 2・英語版 ※プロンプト直接指示（2027-01-02）
+- 「『向き』を尻下がりに」→ ムキオを頭高（アクセント 1）に
+- 「画面の下半分に隙間が多すぎる。全体を下げ、上下のスキマをおおむね均等に。説明テキストは適宜」→ compose.py の DY = 70（モニターの枠・機能名・設定画面・キーを 70 下げる。録画の切り出しは SETR_REC のまま）、字幕は真ん中 940（ほぼ元の位置）。上 110・下 約 120 に
+- 「英語版も作ってみて」→ tmp/promo_video/ikeslideshow_promo_en.mp4（86.2 秒）。英語の画面で撮り直し（run_record.ps1 -Lang en → rec_en/。フォルダ名は Memories、エクスプローラーは Windows が日本語なので日本語のまま）。声は ikePon の英語版と同じ Kokoro TTS の am_michael（make_narration_en.py、モデルは ikePon の tmp/promo_video/kokoro を使う。ikeSlideShow はイケ + slideshow の音素）。音声認識で全文が台本どおり（名前は「Ica / iKe SlideShow」と聞こえる）
+- 合成は compose.py en（字幕・絵は Segoe UI、機能名・キーの説明・エンドカードは英語、エンドカードは itch.io を先に、クレジットは Kokoro）。音量は日本語版 -18.6 LUFS・英語版 -18.8 LUFS
+
 ### YouTube 用の紹介動画（日本語版）※プロンプト直接指示（2027-01-02）
 - 手直し（「開始」と最後の「イケスライドショーは」が関西弁、「編集はいりません」が「編集入りません」に聞こえる、BGM を自作曲 E3F-41 に）: 「開始」を平板に、最後の「イケスライドショーは」を「ショ」の後で下がる形に。「編集はいりません」は VOICEVOX が「は」を後ろにつけて「ハイリマセン」と読んでいたので、読ませる文を「要りません」に（字幕はそのまま）。BGM は E3F-41.mp3（音量は前の曲とほぼ同じなのでそのまま）、エンドカードのクレジットを「動画: Mixkit」に。前の版は tmp/promo_video の *_v1 に残した
 - 「ikePon を参考に YouTube 用動画を。まずは日本語。一般向けに」「人物入りのフリー素材（海外）を混ぜて、動画も入れて」「姉妹品なので雰囲気は似せて」→ tmp/promo_video/ikeslideshow_promo_ja.mp4（82.2 秒、1920×1080。tmp は git の外）とサムネイル tmp/promo_video/thumb/thumb_ja.png

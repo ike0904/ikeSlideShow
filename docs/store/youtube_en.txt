@@ -1,0 +1,55 @@
+■ 動画の URL
+2027-01-02 非公開でアップロード（利用者が確認して公開）: https://youtu.be/RBnBeGcm0PA（Studio: https://studio.youtube.com/video/RBnBeGcm0PA/edit）
+
+■ アップロードするファイル
+E:\Users\takashi\Desktop\ClaudeCode\ikeSlideShow\tmp\promo_video\ikeslideshow_promo_en.mp4（1:26・1920×1080。ikeSlideShow v0.4.0、英語の画面）
+　ブラウザから渡せるのは 10 MB までなので、2 パスで 10 MB 未満にした tmp\promo_video\upload\ikeslideshow_promo_en.mp4 を上げる
+
+■ 説明の URL について
+https:// を外した文字で入れる（youtube_ja.txt と同じ）
+
+■ タイトル（100 文字まで）
+ikeSlideShow - Free & Easy Photo Slideshow for Anyone | Just Drop a Folder (Windows)
+
+■ 説明（概要欄）
+------------------------------------------------------------
+No computer skills needed. ikeSlideShow is a free Windows app that turns a folder of photos and videos into a beautiful slideshow on your TV or monitor. Just drop in a folder and press Start.
+
+▼ Download (free, Windows 10 / 11)
+itch.io: ike0904.itch.io/ikeslideshow
+BOOTH: ike0904.booth.pm/items/9590545
+
+[Just 2 Steps]
+1. Drag and drop a folder of photos onto the window
+2. Press "Start slideshow"
+No editing, no sorting, no complicated settings.
+
+[Features]
+- Photos slowly zoom and pan, with smooth transitions
+- Portrait photos are shown in full, never cropped (with a blurred background)
+- Plays videos from your phone along with your photos (vertical videos too)
+- Sideways photos are turned upright automatically by looking at faces (iPhone photos supported)
+- During playback: Space = pause, Left / Right = previous / next, Esc = stop
+- Choose display time, motion strength, shuffle, and which monitor to use
+
+Great for enjoying family photos on your TV, or for weddings, reunions, and screens in shops.
+
+Sister app: ikePon, a cue player for events (ike0904.itch.io/ikepon)
+
+Voice: Kokoro TTS (am_michael)
+Photos: Burst / Unsplash   Videos: Mixkit
+
+#slideshow #freesoftware #photos
+------------------------------------------------------------
+
+■ タグ（合計 500 文字まで）
+ikeSlideShow, slideshow, photo slideshow, slideshow maker, easy slideshow, free slideshow software, digital photo frame, family photos, wedding slideshow, photos on TV, Windows, free software, beginner friendly
+
+■ そのほかの設定
+カテゴリ        : 科学と技術（Science & Technology）
+動画の言語      : 英語
+字幕            : 動画に焼き込み済み
+子ども向け      : いいえ
+改変または合成されたコンテンツ : いいえ
+公開設定        : 非公開（利用者が確認して公開）
+サムネイル      : tmp\promo_video\thumb\thumb_en.png（1280×720。make_thumb.py en）
