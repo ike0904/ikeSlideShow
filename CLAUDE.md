@@ -12,6 +12,14 @@
 
 ## 作業記録 (v0.4.0 / 2026-12-31)
 
+### YouTube 用の紹介動画（日本語版）※プロンプト直接指示（2027-01-02）
+- 「ikePon を参考に YouTube 用動画を。まずは日本語。一般向けに」「人物入りのフリー素材（海外）を混ぜて、動画も入れて」「姉妹品なので雰囲気は似せて」→ tmp/promo_video/ikeslideshow_promo_ja.mp4（82.2 秒、1920×1080。tmp は git の外）とサムネイル tmp/promo_video/thumb/thumb_ja.png
+- 見た目は ikePon の v6 にそろえた: 紺の背景・右上の機能名・下の帯の字幕・押したキーの表示・赤の枠・エンドカード（BOOTH / itch.io の URL、姉妹品 ikePon）。左に再生の画面（モニターの枠に 1280×720）、右に設定画面を並べて 1 画面に。場面 1（タイトル）・9（使う場面）は全画面
+- 台本 10 場面（紹介・使い方・ゆっくり動く・縦長の写真・動画・自動回転・再生中のキー・設定・使う場面・入手先）。ナレーションは ikePon と同じ VOICEVOX:四国めたん（make_narration.py。東京式に寄せる処理・音声認識の確かめは ikePon のもの）。「スライドショー開始」「ぼかした」が聞き取りにくかったので句を分け・文を変え、全文が台本どおりに認識されることを確認
+- 素材（credits.txt）: 写真 = Burst（人物入り 13 枚）＋ Unsplash 1 枚、動画 = Mixkit 3 本（縦動画 1 本）、BGM = Mixkit「Happy Home」。いずれも商用利用可・クレジット不要。1 枚は横倒しにして置き、顔の向きで自動でまっすぐになる所を見せた
+- 収録は run_record.ps1 → record_demo.py（v0.4.0 の Release、上のモニター DISPLAY1 で再生）。素材は撮影中だけ C:\Users\Public\Pictures\思い出 に置いて撮影後に削除、利用者の設定は退避して元に戻した。合成は compose.py
+- Chrome の拡張は JavaScript の実行の許可が取れず、素材は curl で取れるサイト（Burst・Mixkit）から集めた
+
 ### BOOTH に登録・公開（プロンプト直接指示）
 - 「それでOK」→ https://ike0904.booth.pm/items/9590545 をダウンロード商品で作成。カテゴリ: ソフトウェア、価格 0 円、タグ 10 個、本文は booth_ja.txt、代理購入サービスは「許可しない」（ダウンロード商品は対象外）
 - 画像 6 枚（screenshot_inuse_ja → play_landscape → play_portrait → play_crossfade → play_bike → settings_ja）。作品ファイル ikeSlideShow040.zip（10MB 未満なのでこちらから上げた）
