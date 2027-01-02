@@ -12,6 +12,11 @@
 
 ## 作業記録 (v0.4.0 / 2026-12-31)
 
+### ストアの材料を tmp/store へ・紹介動画を公開 ※プロンプト直接指示（2027-01-03）
+- 「姉妹品の紹介は商品ではなく YouTube へのリンクに」→ 説明の姉妹品の行を ikePon の紹介動画（日本語 https://youtu.be/F6jrMyw5mOM 、英語 https://youtu.be/eyeJQWQRJRE ）に。YouTube 内のリンクは https:// 付きで保存できた
+- 「それが終わったら公開して良い」→ 日英 2 本を公開に切り替え（K4nqyMu6ZEU・RBnBeGcm0PA）
+- 「docs/store の内容は tmp 内に移動して。git 共有したくないため。他のアプリも同様。メモっておいて」→ docs/store/ を tmp/store/ へ移し、git の管理から外した（git rm --cached。過去の履歴には残っている）。共通の claude.md のストアの項にも「tmp/store に置く。docs/store には置かない」と書いた
+
 ### 紹介動画を YouTube に非公開でアップロード ※プロンプト直接指示（2027-01-02）
 - 「非公開で日本語英語ともに YouTube に。文面は任せる。サムネイルは私の画像を使わず一般向けにシンプルに」「詳しくない一般人にやさしいソフトだということを強調」
 - サムネイルを作り直し（tmp/promo_video/thumb/make_thumb.py ja|en。設定画面は外し、フリー素材の写真 3 枚と文字だけ）: 「パソコンが苦手でも / かんたん / スライドショー」「No Skills Needed / Easy / Slideshow」＋ 無料・Windows のバッジ
